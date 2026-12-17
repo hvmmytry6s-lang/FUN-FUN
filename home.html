@@ -50,16 +50,59 @@ button{
 .post h3{color:#e8bd57;margin-bottom:10px}
 .post p{color:#ccc;line-height:1.5}
 nav{
-  position:fixed;bottom:0;left:0;width:100%;
-  background:#15130f;border-top:1px solid #80652e;
-  display:flex;justify-content:space-around;
-  padding:16px 5px;color:#e8bd57;font-size:12px;
-} 
-  nav a{
-  color:#e8bd57;
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#ffffff;
+  border-top:1px solid #e5e7eb;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:8px 4px;
+  padding-bottom:calc(8px + env(safe-area-inset-bottom));
+  z-index:1000;
+}
+
+nav a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  flex:1;
+  color:#333333;
   text-decoration:none;
-  font-size:15px;
+  font-size:12px;
   font-weight:bold;
+  padding:6px 2px;
+  border-radius:12px;
+}
+
+nav a .nav-icon{
+  width:42px;
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:11px;
+  font-size:24px;
+}
+
+nav a:nth-child(1) .nav-icon{
+  background:#e5f0ff;
+}
+
+nav a:nth-child(2) .nav-icon{
+  background:#ffe5ef;
+}
+
+nav a:nth-child(3) .nav-icon{
+  background:#f0e5ff;
+}
+
+nav a:nth-child(4) .nav-icon{
+  background:#e3f8e9;
 }
 </style>
 </head>
@@ -124,11 +167,26 @@ nav{
   <p>Short videos will appear here soon!</p>
 </section>
   
- <nav>
-  <a href="#home">Home</a>
-  <a href="#friends">Friends</a>
-  <a href="#videos">Videos</a>
-  <a href="#profile">Profile</a>
+<nav>
+  <a href="#home">
+    <span class="nav-icon">🏠</span>
+    <span>Home</span>
+  </a>
+
+  <a href="#friends">
+    <span class="nav-icon">👥</span>
+    <span>Friends</span>
+  </a>
+
+  <a href="#videos">
+    <span class="nav-icon">🎬</span>
+    <span>Videos</span>
+  </a>
+
+  <a href="#profile">
+    <span class="nav-icon">👤</span>
+    <span>Profile</span>
+  </a>
 </nav>
   
   <script type="module">
