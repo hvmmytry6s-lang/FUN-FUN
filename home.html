@@ -64,7 +64,8 @@ nav{
 <section class="create">
   <h3>What's on your mind?</h3>
   <p>Share your moments with the FUN FUN community.</p>
-  <button onclick="alert('Post feature coming soon!')">Create Post</button>
+  <textarea id="postText" placeholder="Write something..." rows="4"></textarea>
+<button onclick="createPost()">Post</button>
   </section> 
 
 <section class="feed">
@@ -84,5 +85,28 @@ nav{
   <span>Videos</span>
   <span>Profile</span>
 </nav>
+  <script>
+function createPost() {
+  const postText = document.getElementById("postText");
+  const text = postText.value.trim();
+
+  if (text === "") {
+    alert("Please write something first!");
+    return;
+  }
+
+  const post = document.createElement("div");
+  post.className = "post";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = text;
+
+  post.appendChild(paragraph);
+
+  document.querySelector(".feed").prepend(post);
+
+  postText.value = "";
+}
+</script>
 </body>
 </html>
