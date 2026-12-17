@@ -134,8 +134,26 @@ footer{text-align:center;color:#756e60;font-size:11px;margin-top:22px}
     </p>
   </div>
 
-  <footer>© 2026 FUN FUN. All rights reserved.</footer>
+<footer>© 2026 FUN FUN. All rights reserved.</footer>
 </div>
+
+<script>
+function showLogin() {
+  document.getElementById("loginForm").classList.remove("hidden");
+  document.getElementById("signupForm").classList.add("hidden");
+  document.getElementById("loginTab").classList.add("active");
+  document.getElementById("signupTab").classList.remove("active");
+  document.getElementById("message").textContent = "";
+}
+
+function showSignup() {
+  document.getElementById("signupForm").classList.remove("hidden");
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("signupTab").classList.add("active");
+  document.getElementById("loginTab").classList.remove("active");
+  document.getElementById("message").textContent = "";
+}
+</script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
