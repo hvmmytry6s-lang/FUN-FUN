@@ -222,10 +222,18 @@ nav a .nav-icon{
 </section>
 
   <section id="friends" class="profile">
-  <h2>Friends</h2>
-  <p>Your friends will appear here soon!</p>
-</section>
+  <h2>Find Friends</h2>
 
+  <input
+    type="text"
+    id="friendSearch"
+    placeholder="Search users by name..."
+  >
+
+  <button onclick="searchUsers()">Search</button>
+
+  <div id="searchResults"></div>
+</section>
   <section id="videos" class="profile">
   <h2>Videos</h2>
   <p>Short videos will appear here soon!</p>
@@ -397,6 +405,62 @@ onAuthStateChanged(auth, async (user) => {
   } catch (error) {
     alert("Profile loading failed: " + error.message);
   }
+  
+  window.searchUsers = async function () {
+    const searchInput = document.getElementById("friendSearch");
+    const resultsDiv = document.getElementById("searchResults");
+    const searchTerm = searchInput.value.trim();
+
+    if (!searchTerm) {
+      resultsDiv.textContent = "Please enter a name to search!";
+      return;
+    }
+
+    resultsDiv.textContent = "Searching...";
+
+    try {
+      const usersQuery = query(
+        collection(db, "users"),
+        orderBy("displayName"),
+        startAt(searchTerm),
+        endAt(searchTerm + "\uf8ff")
+      );
+
+      const snapshot = await getDocs(usersQuery);
+      resultsDiv.innerHTML = "";
+
+      let foundUsers = 0;
+
+      snapshot.forEach((userDoc) => {
+        if (userDoc.id === user.uid) return;
+
+        const data = userDoc.data();
+
+        const card = document.createElement("div");
+        card.className = "post";
+
+        const name = document.createElement("h3");
+        name.textContent = data.displayName || "FUN FUN User";
+
+        const bio = document.createElement("p");
+        bio.textContent = data.bio || "No bio available";
+
+        card.appendChild(name);
+        card.appendChild(bio);
+        resultsDiv.appendChild(card);
+
+        foundUsers++;
+      });
+
+      if (foundUsers === 0) {
+        resultsDiv.textContent = "No users found!";
+      }
+
+    } catch (error) {
+      resultsDiv.textContent = "Search failed: " + error.message;
+    }
+  };
+
 
   window.createPost = async function () {
     const postText = document.getElementById("postText");
