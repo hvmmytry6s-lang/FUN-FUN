@@ -57,7 +57,7 @@ nav{
   <button onclick="logoutUser()">Logout</button>
 </header>
 
-<section class="welcome">
+<section class="welcome" id="home">
   <h2>Welcome to FUN FUN!</h2>
   <p>Your world. Your people. Your FUN FUN.</p>
 </section>
@@ -80,7 +80,7 @@ nav{
   </div>
 </section>
 
- <section class="profile">
+ <section class="profile" id="profile">
   <h2>My Profile</h2>
 
   <h3 id="profileName">FUN FUN User</h3>
@@ -100,12 +100,17 @@ nav{
 
   <button onclick="saveProfile()">Save Profile</button>
 </section>
+
+  <section id="friends" class="profile">
+  <h2>Friends</h2>
+  <p>Your friends will appear here soon!</p>
+</section>
   
-  <nav>
-  <span>Home</span>
-  <span>Friends</span>
-  <span>Videos</span>
-  <span>Profile</span>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#friends">Friends</a>
+  <a href="#videos">Videos</a>
+  <a href="#profile">Profile</a>
 </nav>
   
   <script type="module">
