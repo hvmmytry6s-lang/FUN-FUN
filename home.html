@@ -54,6 +54,7 @@ nav{
 <header>
   <h1>FUN FUN</h1>
   <span>Connect • Share • Enjoy</span>
+  <button onclick="logoutUser()">Logout</button>
 </header>
 
 <section class="welcome">
@@ -90,7 +91,8 @@ nav{
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
   getAuth,
-  onAuthStateChanged
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
@@ -116,6 +118,14 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+    window.logoutUser = async function () {
+  try {
+    await signOut(auth);
+    window.location.href = "index.html";
+  } catch (error) {
+    alert("Logout failed: " + error.message);
+  }
+};
 
 const feed = document.querySelector(".feed");
 
