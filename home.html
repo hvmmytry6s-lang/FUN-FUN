@@ -84,29 +84,96 @@ nav{
   <span>Friends</span>
   <span>Videos</span>
   <span>Profile</span>
+  
 </nav>
-  <script>
-function createPost() {
-  const postText = document.getElementById("postText");
-  const text = postText.value.trim();
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-  if (text === "") {
-    alert("Please write something first!");
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp,
+  query,
+  orderBy,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC23RVAXHrYAoZsAm2TzVLD5capvN2xZcI",
+  authDomain: "fun-fun-c5dd6.firebaseapp.com",
+  projectId: "fun-fun-c5dd6",
+  storageBucket: "fun-fun-c5dd6.firebasestorage.app",
+  messagingSenderId: "431372287511",
+  appId: "1:431372287511:web:d4317d0a4b076c2eca6652",
+  measurementId: "G-Z66QE1W1LM"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const feed = document.querySelector(".feed");
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    window.location.href = "index.html";
     return;
   }
 
-  const post = document.createElement("div");
-  post.className = "post";
+  window.createPost = async function () {
+    const postText = document.getElementById("postText");
+    const text = postText.value.trim();
 
-  const paragraph = document.createElement("p");
-  paragraph.textContent = text;
+    if (!text) {
+      alert("Please write something first!");
+      return;
+    }
 
-  post.appendChild(paragraph);
+    try {
+      await addDoc(collection(db, "posts"), {
+        uid: user.uid,
+        displayName: user.displayName || "FUN FUN User",
+        text: text,
+        createdAt: serverTimestamp()
+      });
 
-  document.querySelector(".feed").prepend(post);
+      postText.value = "";
+    } catch (error) {
+      alert("Post failed: " + error.message);
+    }
+  };
 
-  postText.value = "";
-}
+  const postsQuery = query(
+    collection(db, "posts"),
+    orderBy("createdAt", "desc")
+  );
+
+  onSnapshot(postsQuery, (snapshot) => {
+    feed.innerHTML = "";
+
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+
+      const post = document.createElement("div");
+      post.className = "post";
+
+      const heading = document.createElement("h3");
+      heading.textContent = data.displayName || "FUN FUN User";
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = data.text;
+
+      post.appendChild(heading);
+      post.appendChild(paragraph);
+      feed.appendChild(post);
+    });
+  });
+});
 </script>
 </body>
 </html>
