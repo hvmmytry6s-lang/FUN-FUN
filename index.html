@@ -248,9 +248,8 @@ loginForm.addEventListener("submit", async function (e) {
       auth, email, password
     );
 
-    message.textContent =
-      "Welcome back, " + (result.user.displayName || "FUN FUN user") + "!";
-
+   window.location.href = "home.html";
+  
   } catch (error) {
     message.textContent = error.message;
   }
