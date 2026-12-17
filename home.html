@@ -80,13 +80,19 @@ nav{
   </div>
 </section>
 
-<nav>
+<section class="profile">
+  <h2>My Profile</h2>
+  <h3 id="profileName">FUN FUN User</h3>
+  <p id="profileEmail"></p>
+</section>
+  
+  <nav>
   <span>Home</span>
   <span>Friends</span>
   <span>Videos</span>
   <span>Profile</span>
-  
 </nav>
+  
   <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
@@ -134,6 +140,11 @@ onAuthStateChanged(auth, (user) => {
     window.location.href = "index.html";
     return;
   }
+    document.getElementById("profileName").textContent =
+    user.displayName || "FUN FUN User";
+
+  document.getElementById("profileEmail").textContent =
+    user.email || "";
 
   window.createPost = async function () {
     const postText = document.getElementById("postText");
