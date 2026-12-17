@@ -89,21 +89,45 @@ nav a .nav-icon{
   font-size:24px;
 }
 
-nav a:nth-child(1) .nav-icon{
-  background:#e5f0ff;
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:12px 4px 16px;
+  z-index:1000;
 }
 
-nav a:nth-child(2) .nav-icon{
-  background:#ffe5ef;
+nav a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  flex:1;
+  color:#ffffff;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+  padding:6px 2px;
 }
 
-nav a:nth-child(3) .nav-icon{
-  background:#f0e5ff;
+nav a .nav-icon{
+  width:auto;
+  height:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  background:transparent;
 }
 
-nav a:nth-child(4) .nav-icon{
-  background:#e3f8e9;
-}
 </style>
 </head>
 <body>
@@ -179,7 +203,7 @@ nav a:nth-child(4) .nav-icon{
   </a>
 
   <a href="#videos">
-    <span class="nav-icon">🎬</span>
+  <span class="nav-icon">▶️</span>
     <span>Videos</span>
   </a>
 
