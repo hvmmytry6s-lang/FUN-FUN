@@ -779,7 +779,7 @@ likeButton.addEventListener("click", async () => {
 
   } catch (error) {
     console.error("Like error:", error);
-    alert("Like failed. Please try again.");
+    alert("Like failed: " + error.code + " - " + error.message);
   }
 
   likeButton.disabled = false;
