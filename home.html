@@ -718,7 +718,7 @@ likeButton.style.cursor = "pointer";
 const likeCount = document.createElement("span");
 
 const likesRef = collection(db, "posts", postDoc.id, "likes");
-
+  
 async function updateLikeUI() {
   const user = auth.currentUser;
 
@@ -736,11 +736,14 @@ async function updateLikeUI() {
 
     const myLike = await getDoc(myLikeRef);
 
-    likeButton.textContent = myLike.exists() ? "Unlike" : "Like";
+    likeButton.innerHTML = myLike.exists()
+      ? "👍 Unlike"
+      : "👍 Like";
   } else {
-    likeButton.textContent = "Like";
+    likeButton.innerHTML = "👍 Like";
   }
 }
+
 
 likeButton.addEventListener("click", async () => {
   const user = auth.currentUser;
@@ -786,6 +789,12 @@ updateLikeUI();
 
       post.appendChild(heading);
 post.appendChild(paragraph);
+likeButton.style.background = "#8b5cf6";
+likeButton.style.color = "white";
+likeButton.style.border = "none";
+likeButton.style.padding = "8px 16px";
+likeButton.style.borderRadius = "8px";
+likeButton.style.cursor = "pointer";  
 post.appendChild(likeButton);
 post.appendChild(likeCount);
 feed.appendChild(post);
