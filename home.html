@@ -549,15 +549,16 @@ followButton.onclick = function () {
 window.closeOtherProfile = function () {
   document.getElementById("otherProfile").style.display = "none";
 };
-  window.followUser = async function (userId) {
-  const button = document.getElementById("followButton");
+  
+window.followUser = async function (userId, buttonElement) {
+  const button = buttonElement || document.getElementById("followButton");
 
   try {
     if (!user || userId === user.uid) {
       return;
     }
 
-    button.disabled = true;
+    if (button) button.disabled = true;
 
     const currentUserRef = doc(db, "users", user.uid);
     const otherUserRef = doc(db, "users", userId);
@@ -594,9 +595,11 @@ window.closeOtherProfile = function () {
     const updatedSnap = await getDoc(currentUserRef);
     const updatedFollowing = updatedSnap.data().following || [];
 
-    button.textContent = updatedFollowing.includes(userId)
-      ? "Unfollow"
-      : "Follow";
+    if (button) {
+      button.textContent = updatedFollowing.includes(userId)
+        ? "Unfollow"
+        : "Follow";
+    }
 
   } catch (error) {
     alert("Follow failed: " + error.message);
@@ -606,7 +609,8 @@ window.closeOtherProfile = function () {
     }
   }
 };
-  
+
+ 
 
 window.showFollowList = async function (type) {
   const listBox = document.getElementById("followList");
