@@ -643,9 +643,15 @@ window.showFollowList = async function (type) {
 
       if (userSnap.exists()) {
         const name = document.createElement("p");
-        name.textContent =
-          userSnap.data().displayName || "FUN FUN User";
-        listBox.appendChild(name);
+name.textContent =
+  userSnap.data().displayName || "FUN FUN User";
+
+name.style.cursor = "pointer";
+name.onclick = function () {
+  window.openOtherProfile(userId);
+};
+
+listBox.appendChild(name);
       }
     }
 
