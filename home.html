@@ -811,6 +811,110 @@ likeButton.style.borderRadius = "8px";
 likeButton.style.cursor = "pointer";  
 post.appendChild(likeButton);
 post.appendChild(likeCount);
+ 
+// Comment System
+const commentSection = document.createElement("div");
+commentSection.style.marginTop = "12px";
+commentSection.style.width = "100%";
+
+const commentCount = document.createElement("p");
+commentCount.style.margin = "6px 0";
+commentCount.style.color = "#8b5cf6";
+
+const commentList = document.createElement("div");
+
+const commentInput = document.createElement("input");
+commentInput.type = "text";
+commentInput.placeholder = "Write a comment...";
+commentInput.style.padding = "9px";
+commentInput.style.width = "65%";
+commentInput.style.border = "1px solid #8b5cf6";
+commentInput.style.borderRadius = "8px";
+
+const commentButton = document.createElement("button");
+commentButton.textContent = "Comment";
+commentButton.style.background = "#8b5cf6";
+commentButton.style.color = "white";
+commentButton.style.border = "none";
+commentButton.style.padding = "9px 12px";
+commentButton.style.borderRadius = "8px";
+commentButton.style.marginLeft = "6px";
+commentButton.style.cursor = "pointer";
+
+const commentsRef = collection(
+  db,
+  "posts",
+  postDoc.id,
+  "comments"
+);
+
+async function loadComments() {
+  const commentsSnapshot = await getDocs(commentsRef);
+
+  commentCount.textContent =
+    commentsSnapshot.size + " Comments";
+
+  commentList.innerHTML = "";
+
+  commentsSnapshot.forEach((commentDoc) => {
+    const commentData = commentDoc.data();
+
+    const commentItem = document.createElement("p");
+    commentItem.textContent =
+      (commentData.displayName || "User") +
+      ": " + commentData.text;
+
+    commentItem.style.padding = "6px";
+    commentItem.style.borderBottom = "1px solid #ddd";
+
+    commentList.appendChild(commentItem);
+  });
+}
+
+commentButton.addEventListener("click", async () => {
+  const user = auth.currentUser;
+  const commentText = commentInput.value.trim();
+
+  if (!user) {
+    alert("Please login first.");
+    return;
+  }
+
+  if (!commentText) {
+    alert("Please write a comment.");
+    return;
+  }
+
+  commentButton.disabled = true;
+
+  try {
+    await addDoc(commentsRef, {
+      uid: user.uid,
+      displayName: user.displayName || "User",
+      text: commentText,
+      createdAt: serverTimestamp()
+    });
+
+    commentInput.value = "";
+    await loadComments();
+
+  } catch (error) {
+    console.error("Comment error:", error);
+    alert("Comment failed: " + error.code + " - " + error.message);
+  }
+
+  commentButton.disabled = false;
+});
+
+commentSection.appendChild(commentCount);
+commentSection.appendChild(commentList);
+commentSection.appendChild(commentInput);
+commentSection.appendChild(commentButton);
+
+post.appendChild(commentSection);
+
+loadComments();
+     
 feed.appendChild(post);
     });
   });
