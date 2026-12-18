@@ -202,7 +202,16 @@ nav a .nav-icon{
 
  <section class="profile" id="profile">
   <h2>My Profile</h2>
-
+<div class="follow-stats">
+  <div>
+  <strong id="followersCount">0</strong>
+  <span>Followers</span>
+    </div>
+  <div>
+  <strong id="followingCount">0</strong>
+  <span>Following</span>
+</div>
+</div>
   <h3 id="profileName">FUN FUN User</h3>
   <p id="profileEmail"></p>
 
@@ -494,6 +503,9 @@ window.openOtherProfile = async function (userId) {
 
     const profileData = profileSnap.data();
 
+    document.getElementById("followersCount").textContent = (profileData.followers || []).length;
+document.getElementById("followingCount").textContent = (profileData.following || []).length;
+    
     document.getElementById("otherProfileName").textContent =
       profileData.displayName || "FUN FUN User";
 
