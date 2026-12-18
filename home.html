@@ -410,6 +410,11 @@ onAuthStateChanged(auth, async (user) => {
 
     if (profileSnap.exists()) {
       const profileData = profileSnap.data();
+      document.getElementById("followersCount").textContent =
+  (profileData.followers || []).length;
+
+document.getElementById("followingCount").textContent =
+  (profileData.following || []).length;
 
       document.getElementById("profileName").textContent =
         profileData.displayName || user.displayName || "FUN FUN User";
@@ -503,9 +508,6 @@ window.openOtherProfile = async function (userId) {
     }
 
     const profileData = profileSnap.data();
-
-    document.getElementById("followersCount").textContent = (profileData.followers || []).length;
-document.getElementById("followingCount").textContent = (profileData.following || []).length;
 
     
     document.getElementById("otherProfileName").textContent =
