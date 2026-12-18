@@ -801,26 +801,15 @@ likeButton.addEventListener("click", async () => {
 
 updateLikeUI();
 
-  // Post Header Row
-const postHeader = document.createElement("div");
-
-postHeader.style.display = "flex";
-postHeader.style.flexDirection = "column";
-postHeader.style.alignItems = "flex-end";
-postHeader.style.width = "100%";
-
-postHeader.appendChild(likeRow);
-postHeader.appendChild(heading);
-
-post.appendChild(postHeader);
-post.appendChild(paragraph);    
+// Like Button Design
 likeButton.style.background = "#8b5cf6";
 likeButton.style.color = "white";
 likeButton.style.border = "none";
 likeButton.style.padding = "8px 16px";
 likeButton.style.borderRadius = "8px";
-likeButton.style.cursor = "pointer";  
-// Like Row - Left Alignment
+likeButton.style.cursor = "pointer";
+
+// Like Row
 const likeRow = document.createElement("div");
 
 likeRow.style.display = "flex";
@@ -828,14 +817,26 @@ likeRow.style.justifyContent = "flex-end";
 likeRow.style.alignItems = "center";
 likeRow.style.gap = "10px";
 likeRow.style.width = "100%";
-likeRow.style.textAlign = "left";
-likeRow.style.marginTop = "8px";
 
 likeCount.style.margin = "0";
 
-likeRow.appendChild(likeButton); 
+likeRow.appendChild(likeButton);
 likeRow.appendChild(likeCount);
 
+// Post Header Row
+const postHeader = document.createElement("div");
+
+postHeader.style.display = "flex";
+postHeader.style.flexDirection = "column";
+postHeader.style.alignItems = "flex-end";
+postHeader.style.width = "100%";
+postHeader.style.gap = "8px";
+
+postHeader.appendChild(likeRow);
+postHeader.appendChild(heading);
+
+post.appendChild(postHeader);
+post.appendChild(paragraph);
  
 // Comment System
 const commentSection = document.createElement("div");
