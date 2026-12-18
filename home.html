@@ -805,6 +805,42 @@ likeButton.addEventListener("click", async () => {
 
 updateLikeUI();
 
+
+// Follow + Like Button Design
+
+const followButton = document.createElement("button");
+followButton.textContent = "Follow";
+
+followButton.style.background = "#7c3aed";
+followButton.style.color = "white";
+followButton.style.border = "none";
+followButton.style.padding = "8px 16px";
+followButton.style.borderRadius = "8px";
+followButton.style.cursor = "pointer";
+followButton.style.fontWeight = "bold";
+followButton.style.width = "100%";
+
+// Follow Button Function
+if (data.uid !== auth.currentUser?.uid) {
+  const currentUser = auth.currentUser;
+
+  if (currentUser) {
+    getDoc(doc(db, "users", currentUser.uid)).then((snap) => {
+      const following = snap.exists()
+        ? snap.data().following || []
+        : [];
+
+      followButton.textContent = following.includes(data.uid)
+        ? "Unfollow"
+        : "Follow";
+    });
+  }
+
+  followButton.addEventListener("click", () => {
+    window.followUser(data.uid, followButton);
+  });
+}
+
 // Like Button Design
 likeButton.style.background = "#8b5cf6";
 likeButton.style.color = "white";
@@ -812,14 +848,16 @@ likeButton.style.border = "none";
 likeButton.style.padding = "8px 16px";
 likeButton.style.borderRadius = "8px";
 likeButton.style.cursor = "pointer";
+likeButton.style.fontWeight = "bold";
+likeButton.style.width = "100%";
 
 // Like Row
 const likeRow = document.createElement("div");
 
 likeRow.style.display = "flex";
-likeRow.style.justifyContent = "flex-end";
-likeRow.style.alignItems = "center";
-likeRow.style.gap = "10px";
+likeRow.style.flexDirection = "column";
+likeRow.style.alignItems = "stretch";
+likeRow.style.gap = "5px";
 likeRow.style.width = "100%";
 
 likeCount.style.margin = "0";
@@ -831,16 +869,35 @@ likeRow.appendChild(likeCount);
 const postHeader = document.createElement("div");
 
 postHeader.style.display = "flex";
-postHeader.style.flexDirection = "column";
-postHeader.style.alignItems = "flex-end";
+postHeader.style.flexDirection = "row";
+postHeader.style.justifyContent = "space-between";
+postHeader.style.alignItems = "flex-start";
 postHeader.style.width = "100%";
-postHeader.style.gap = "8px";
+postHeader.style.gap = "12px";
 
-postHeader.appendChild(likeRow);
+heading.style.textAlign = "left";
+heading.style.margin = "0";
+heading.style.flex = "1";
+
+const postActions = document.createElement("div");
+postActions.style.display = "flex";
+postActions.style.flexDirection = "column";
+postActions.style.gap = "8px";
+postActions.style.width = "110px";
+postActions.style.flexShrink = "0";
+
+if (data.uid !== auth.currentUser?.uid) {
+  postActions.appendChild(followButton);
+}
+
+postActions.appendChild(likeRow);
+
 postHeader.appendChild(heading);
+postHeader.appendChild(postActions);
 
 post.appendChild(postHeader);
 post.appendChild(paragraph);
+
  
 // Comment System
 const commentSection = document.createElement("div");
