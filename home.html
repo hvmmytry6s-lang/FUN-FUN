@@ -211,6 +211,7 @@ nav a .nav-icon{
   <strong id="followingCount">0</strong>
   <span>Following</span>
 </div>
+  <div id="followList"></div>
 </div>
   <h3 id="profileName">FUN FUN User</h3>
   <p id="profileEmail"></p>
@@ -503,8 +504,6 @@ window.openOtherProfile = async function (userId) {
 
     const profileData = profileSnap.data();
 
-    document.getElementById("followersCount").textContent = (profileData.followers || []).length;
-document.getElementById("followingCount").textContent = (profileData.following || []).length;
     
     document.getElementById("otherProfileName").textContent =
       profileData.displayName || "FUN FUN User";
@@ -600,6 +599,62 @@ window.closeOtherProfile = function () {
       button.disabled = false;
     }
   }
+};
+  
+
+window.showFollowList = async function (type) {
+  const listBox = document.getElementById("followList");
+  listBox.innerHTML = "Loading...";
+
+  try {
+    const profileRef = doc(db, "users", user.uid);
+    const profileSnap = await getDoc(profileRef);
+
+    if (!profileSnap.exists()) {
+      listBox.textContent = "Profile not found.";
+      return;
+    }
+
+    const profileData = profileSnap.data();
+    const userIds = type === "followers"
+      ? profileData.followers || []
+      : profileData.following || [];
+
+    listBox.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.textContent = type === "followers"
+      ? "Followers"
+      : "Following";
+    listBox.appendChild(heading);
+
+    if (userIds.length === 0) {
+      listBox.append("No users found.");
+      return;
+    }
+
+    for (const userId of userIds) {
+      const userSnap = await getDoc(doc(db, "users", userId));
+
+      if (userSnap.exists()) {
+        const name = document.createElement("p");
+        name.textContent =
+          userSnap.data().displayName || "FUN FUN User";
+        listBox.appendChild(name);
+      }
+    }
+
+  } catch (error) {
+    listBox.textContent = "Loading failed: " + error.message;
+  }
+};
+
+document.getElementById("followersCount").onclick = function () {
+  window.showFollowList("followers");
+};
+
+document.getElementById("followingCount").onclick = function () {
+  window.showFollowList("following");
 };
 
 
