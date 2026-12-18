@@ -801,8 +801,19 @@ likeButton.addEventListener("click", async () => {
 
 updateLikeUI();
 
-      post.appendChild(heading);
-post.appendChild(paragraph);
+  // Post Header Row
+const postHeader = document.createElement("div");
+
+postHeader.style.display = "flex";
+postHeader.style.flexDirection = "column";
+postHeader.style.alignItems = "flex-end";
+postHeader.style.width = "100%";
+
+postHeader.appendChild(likeRow);
+postHeader.appendChild(heading);
+
+post.appendChild(postHeader);
+post.appendChild(paragraph);    
 likeButton.style.background = "#8b5cf6";
 likeButton.style.color = "white";
 likeButton.style.border = "none";
