@@ -234,6 +234,13 @@ nav a .nav-icon{
 
   <div id="searchResults"></div>
 </section>
+  <section id="otherProfile" class="profile" style="display:none;">
+  <button onclick="window.closeOtherProfile()">Back</button>
+
+  <h2>User Profile</h2>
+  <h3 id="otherProfileName">User Name</h3>
+  <p id="otherProfileBio">No bio available</p>
+</section>
   <section id="videos" class="profile">
   <h2>Videos</h2>
   <p>Short videos will appear here soon!</p>
@@ -442,12 +449,21 @@ onAuthStateChanged(auth, async (user) => {
         const name = document.createElement("h3");
         name.textContent = data.displayName || "FUN FUN User";
 
-        const bio = document.createElement("p");
-        bio.textContent = data.bio || "No bio available";
+        
+const bio = document.createElement("p");
+bio.textContent = data.bio || "No bio available";
 
-        card.appendChild(name);
-        card.appendChild(bio);
-        resultsDiv.appendChild(card);
+const viewButton = document.createElement("button");
+viewButton.textContent = "View Profile";
+
+viewButton.addEventListener("click", () => {
+  window.openOtherProfile(userDoc.id);
+});
+
+card.appendChild(name);
+card.appendChild(bio);
+card.appendChild(viewButton);
+resultsDiv.appendChild(card);
 
         foundUsers++;
       });
@@ -460,6 +476,40 @@ onAuthStateChanged(auth, async (user) => {
       resultsDiv.textContent = "Search failed: " + error.message;
     }
   };
+
+
+window.openOtherProfile = async function (userId) {
+  try {
+    const profileRef = doc(db, "users", userId);
+    const profileSnap = await getDoc(profileRef);
+
+    if (!profileSnap.exists()) {
+      alert("User profile not found!");
+      return;
+    }
+
+    const profileData = profileSnap.data();
+
+    document.getElementById("otherProfileName").textContent =
+      profileData.displayName || "FUN FUN User";
+
+    document.getElementById("otherProfileBio").textContent =
+      profileData.bio || "No bio available";
+
+    document.getElementById("otherProfile").style.display = "block";
+
+    document.getElementById("otherProfile").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+    alert("Profile loading failed: " + error.message);
+  }
+};
+
+window.closeOtherProfile = function () {
+  document.getElementById("otherProfile").style.display = "none";
+};
 
 
   window.createPost = async function () {
