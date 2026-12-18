@@ -335,6 +335,7 @@ import {
   setDoc,
   getDoc,
   getDocs,
+  deleteDoc,
   startAt,
   endAt,
   arrayUnion,
@@ -700,8 +701,8 @@ document.getElementById("followingCount").onclick = function () {
   onSnapshot(postsQuery, (snapshot) => {
     feed.innerHTML = "";
 
-    snapshot.forEach((doc) => {
-      const data = doc.data();
+    snapshot.forEach((postDoc) => {
+      const data = postDoc.data();
 
       const post = document.createElement("div");
       post.className = "post";
@@ -712,11 +713,76 @@ document.getElementById("followingCount").onclick = function () {
       const paragraph = document.createElement("p");
       paragraph.textContent = data.text;
       const likeButton = document.createElement("button");
-likeButton.textContent = "Like";
 likeButton.style.cursor = "pointer";
 
 const likeCount = document.createElement("span");
-likeCount.textContent = "0 Likes";
+
+const likesRef = collection(db, "posts", postDoc.id, "likes");
+
+async function updateLikeUI() {
+  const user = auth.currentUser;
+
+  const likesSnapshot = await getDocs(likesRef);
+  likeCount.textContent = likesSnapshot.size + " Likes";
+
+  if (user) {
+    const myLikeRef = doc(
+      db,
+      "posts",
+      postDoc.id,
+      "likes",
+      user.uid
+    );
+
+    const myLike = await getDoc(myLikeRef);
+
+    likeButton.textContent = myLike.exists() ? "Unlike" : "Like";
+  } else {
+    likeButton.textContent = "Like";
+  }
+}
+
+likeButton.addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please login first.");
+    return;
+  }
+
+  likeButton.disabled = true;
+
+  try {
+    const myLikeRef = doc(
+      db,
+      "posts",
+      postDoc.id,
+      "likes",
+      user.uid
+    );
+
+    const myLike = await getDoc(myLikeRef);
+
+    if (myLike.exists()) {
+      await deleteDoc(myLikeRef);
+    } else {
+      await setDoc(myLikeRef, {
+        uid: user.uid,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    await updateLikeUI();
+
+  } catch (error) {
+    console.error("Like error:", error);
+    alert("Like failed. Please try again.");
+  }
+
+  likeButton.disabled = false;
+});
+
+updateLikeUI();
 
       post.appendChild(heading);
 post.appendChild(paragraph);
