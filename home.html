@@ -239,7 +239,8 @@ nav a .nav-icon{
 
   <h2>User Profile</h2>
   <h3 id="otherProfileName">User Name</h3>
-  <p id="otherProfileBio">No bio available</p>
+<p id="otherProfileBio">No bio available</p>
+<button id="followButton">Follow</button>
 </section>
   <section id="videos" class="profile">
   <h2>Videos</h2>
@@ -325,7 +326,10 @@ import {
   getDoc,
   getDocs,
   startAt,
-  endAt
+  endAt,
+  arrayUnion,
+  arrayRemove,
+  runTransaction
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -495,6 +499,24 @@ window.openOtherProfile = async function (userId) {
 
     document.getElementById("otherProfileBio").textContent =
       profileData.bio || "No bio available";
+    const currentUserRef = doc(db, "users", user.uid);
+const currentUserSnap = await getDoc(currentUserRef);
+
+const following = currentUserSnap.exists()
+  ? currentUserSnap.data().following || []
+  : [];
+
+const followButton = document.getElementById("followButton");
+
+followButton.textContent = following.includes(userId)
+  ? "Unfollow"
+  : "Follow";
+
+followButton.disabled = false;
+
+followButton.onclick = function () {
+  window.followUser(userId);
+};
 
     document.getElementById("otherProfile").style.display = "block";
 
@@ -509,6 +531,63 @@ window.openOtherProfile = async function (userId) {
 
 window.closeOtherProfile = function () {
   document.getElementById("otherProfile").style.display = "none";
+};
+  window.followUser = async function (userId) {
+  const button = document.getElementById("followButton");
+
+  try {
+    if (!user || userId === user.uid) {
+      return;
+    }
+
+    button.disabled = true;
+
+    const currentUserRef = doc(db, "users", user.uid);
+    const otherUserRef = doc(db, "users", userId);
+
+    await runTransaction(db, async (transaction) => {
+      const currentUserSnap = await transaction.get(currentUserRef);
+      const otherUserSnap = await transaction.get(otherUserRef);
+
+      if (!currentUserSnap.exists() || !otherUserSnap.exists()) {
+        throw new Error("User profile not found.");
+      }
+
+      const following = currentUserSnap.data().following || [];
+
+      if (following.includes(userId)) {
+        transaction.update(currentUserRef, {
+          following: arrayRemove(userId)
+        });
+
+        transaction.update(otherUserRef, {
+          followers: arrayRemove(user.uid)
+        });
+      } else {
+        transaction.update(currentUserRef, {
+          following: arrayUnion(userId)
+        });
+
+        transaction.update(otherUserRef, {
+          followers: arrayUnion(user.uid)
+        });
+      }
+    });
+
+    const updatedSnap = await getDoc(currentUserRef);
+    const updatedFollowing = updatedSnap.data().following || [];
+
+    button.textContent = updatedFollowing.includes(userId)
+      ? "Unfollow"
+      : "Follow";
+
+  } catch (error) {
+    alert("Follow failed: " + error.message);
+  } finally {
+    if (button) {
+      button.disabled = false;
+    }
+  }
 };
 
 
