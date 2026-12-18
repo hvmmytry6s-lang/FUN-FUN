@@ -809,8 +809,23 @@ likeButton.style.border = "none";
 likeButton.style.padding = "8px 16px";
 likeButton.style.borderRadius = "8px";
 likeButton.style.cursor = "pointer";  
-post.appendChild(likeButton);
-post.appendChild(likeCount);
+// Like Row - Left Alignment
+const likeRow = document.createElement("div");
+
+likeRow.style.display = "flex";
+likeRow.style.justifyContent = "flex-start";
+likeRow.style.alignItems = "center";
+likeRow.style.gap = "10px";
+likeRow.style.width = "100%";
+likeRow.style.textAlign = "left";
+likeRow.style.marginTop = "8px";
+
+likeCount.style.margin = "0";
+
+likeRow.appendChild(likeButton); 
+likeRow.appendChild(likeCount);
+
+post.appendChild(likeRow);
  
 // Comment System
 const commentSection = document.createElement("div");
