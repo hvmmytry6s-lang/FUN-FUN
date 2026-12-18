@@ -504,6 +504,9 @@ window.openOtherProfile = async function (userId) {
 
     const profileData = profileSnap.data();
 
+    document.getElementById("followersCount").textContent = (profileData.followers || []).length;
+document.getElementById("followingCount").textContent = (profileData.following || []).length;
+
     
     document.getElementById("otherProfileName").textContent =
       profileData.displayName || "FUN FUN User";
