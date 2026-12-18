@@ -825,7 +825,6 @@ likeCount.style.margin = "0";
 likeRow.appendChild(likeButton); 
 likeRow.appendChild(likeCount);
 
-post.appendChild(likeRow);
  
 // Comment System
 const commentSection = document.createElement("div");
@@ -920,9 +919,9 @@ commentButton.addEventListener("click", async () => {
 
   commentButton.disabled = false;
 });
-
 commentSection.appendChild(commentCount);
 commentSection.appendChild(commentList);
+commentSection.appendChild(likeRow);
 commentSection.appendChild(commentInput);
 commentSection.appendChild(commentButton);
 
