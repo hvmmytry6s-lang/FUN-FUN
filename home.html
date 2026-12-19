@@ -761,7 +761,9 @@ async function updateLikeUI() {
     </svg>
     ${liked ? "Unlike" : "Like"}
   `;
+        likeButton.style.background = liked ? "#ef4444" : "#8b5cf6";
 }
+
 
 likeButton.addEventListener("click", async () => {
   const user = auth.currentUser;
@@ -851,15 +853,13 @@ likeButton.style.cursor = "pointer";
 likeButton.style.fontWeight = "bold";
 likeButton.style.width = "100%";
 
+
 // Like Row
 const likeRow = document.createElement("div");
 
 likeRow.style.display = "flex";
-likeRow.style.flexDirection = "column";
-likeRow.style.alignItems = "flex-end";
-likeRow.style.justifyContent = "flex-end";
-likeRow.style.gap = "5px";
-likeRow.style.width = "100%";
+likeRow.style.alignItems = "center";
+likeRow.style.gap = "8px";
 
 likeButton.style.width = "auto";
 likeCount.style.margin = "0";
@@ -871,33 +871,77 @@ likeRow.appendChild(likeCount);
 const postHeader = document.createElement("div");
 
 postHeader.style.display = "flex";
-postHeader.style.flexDirection = "row";
 postHeader.style.justifyContent = "space-between";
-postHeader.style.alignItems = "flex-start";
+postHeader.style.alignItems = "center";
 postHeader.style.width = "100%";
 postHeader.style.gap = "12px";
+postHeader.style.marginBottom = "12px";
 
 heading.style.textAlign = "left";
 heading.style.margin = "0";
 heading.style.flex = "1";
 
 const postActions = document.createElement("div");
+
 postActions.style.display = "flex";
-postActions.style.flexDirection = "column";
+postActions.style.alignItems = "center";
 postActions.style.gap = "8px";
-postActions.style.width = "110px";
 postActions.style.flexShrink = "0";
+
+followButton.style.width = "auto";
+
+// Three Dots Menu
+const moreButton = document.createElement("button");
+
+moreButton.textContent = "⋮";
+moreButton.style.background = "white";
+moreButton.style.color = "#333";
+moreButton.style.border = "none";
+moreButton.style.fontSize = "25px";
+moreButton.style.cursor = "pointer";
+moreButton.style.padding = "2px 8px";
+
+const moreMenu = document.createElement("div");
+
+moreMenu.textContent = "Post Options";
+moreMenu.style.display = "none";
+moreMenu.style.padding = "10px";
+moreMenu.style.background = "#f5f5f5";
+moreMenu.style.borderRadius = "8px";
+moreMenu.style.marginBottom = "10px";
+
+moreButton.addEventListener("click", () => {
+  moreMenu.style.display =
+    moreMenu.style.display === "none" ? "block" : "none";
+});
 
 if (data.uid !== auth.currentUser?.uid) {
   postActions.appendChild(followButton);
 }
 
-postActions.appendChild(likeRow);
+postActions.appendChild(moreButton);
 
 postHeader.appendChild(heading);
 postHeader.appendChild(postActions);
 
 post.appendChild(postHeader);
+post.appendChild(moreMenu);
+
+// Photo / Video Placeholder
+const mediaPlaceholder = document.createElement("div");
+
+mediaPlaceholder.textContent = "Photo / Video";
+mediaPlaceholder.style.width = "100%";
+mediaPlaceholder.style.minHeight = "180px";
+mediaPlaceholder.style.background = "#f3f4f6";
+mediaPlaceholder.style.color = "#777";
+mediaPlaceholder.style.display = "flex";
+mediaPlaceholder.style.alignItems = "center";
+mediaPlaceholder.style.justifyContent = "center";
+mediaPlaceholder.style.borderRadius = "10px";
+mediaPlaceholder.style.marginBottom = "12px";
+
+post.appendChild(mediaPlaceholder);
 post.appendChild(paragraph);
 
  
@@ -994,13 +1038,84 @@ commentButton.addEventListener("click", async () => {
 
   commentButton.disabled = false;
 });
+
+ // Like, Comment and Share Row
+const actionRow = document.createElement("div");
+
+actionRow.style.display = "flex";
+actionRow.style.alignItems = "center";
+actionRow.style.justifyContent = "space-between";
+actionRow.style.width = "100%";
+actionRow.style.gap = "8px";
+actionRow.style.marginTop = "12px";
+actionRow.style.marginBottom = "12px";
+
+// Like Button
+likeRow.style.display = "flex";
+likeRow.style.flexDirection = "row";
+likeRow.style.alignItems = "center";
+likeRow.style.gap = "5px";
+
+likeButton.style.width = "auto";
+likeRow.style.flex = "1";
+
+actionRow.appendChild(likeRow);
+
+// Comment Button
+commentButton.style.marginLeft = "0";
+commentButton.style.flex = "1";
+
+actionRow.appendChild(commentButton);
+
+// Share Button
+const shareButton = document.createElement("button");
+
+shareButton.textContent = "Share";
+shareButton.style.background = "#8b5cf6";
+shareButton.style.color = "white";
+shareButton.style.border = "none";
+shareButton.style.padding = "9px 12px";
+shareButton.style.borderRadius = "8px";
+shareButton.style.cursor = "pointer";
+shareButton.style.flex = "1";
+
+shareButton.addEventListener("click", async () => {
+  const shareText = paragraph.textContent || "";
+  const shareUrl = window.location.href;
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: "FUN FUN Post",
+        text: shareText,
+        url: shareUrl
+      });
+    } else {
+      await navigator.clipboard.writeText(
+        shareText + " " + shareUrl
+      );
+      alert("Post link copied!");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Unable to share this post.");
+    }
+  }
+});
+
+actionRow.appendChild(shareButton);
+
+// Add Action Row
+post.appendChild(actionRow);
+
+// Comment Section
 commentSection.appendChild(commentCount);
 commentSection.appendChild(commentList);
-commentSection.appendChild(likeRow);
 commentSection.appendChild(commentInput);
-commentSection.appendChild(commentButton);
+
 
 post.appendChild(commentSection);
+
 
 loadComments();
      
