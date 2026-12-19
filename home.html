@@ -748,6 +748,77 @@ document.getElementById("followersCount").onclick = function () {
 document.getElementById("followingCount").onclick = function () {
   window.showFollowList("following");
 };
+  
+
+window.mediaPreviewObjectUrl = null;
+
+const postImageInput = document.getElementById("postImage");
+const postVideoInput = document.getElementById("postVideo");
+const postMediaPreview = document.getElementById("mediaPreview");
+
+function clearPostMediaPreview() {
+  if (window.mediaPreviewObjectUrl) {
+    URL.revokeObjectURL(window.mediaPreviewObjectUrl);
+    window.mediaPreviewObjectUrl = null;
+  }
+
+  if (postMediaPreview) {
+    postMediaPreview.innerHTML = "";
+    postMediaPreview.style.display = "none";
+  }
+}
+
+function showPostMediaPreview(file, mediaType) {
+  clearPostMediaPreview();
+
+  if (!file || !postMediaPreview) return;
+
+  window.mediaPreviewObjectUrl = URL.createObjectURL(file);
+
+  let mediaElement;
+
+  if (mediaType === "image") {
+    mediaElement = document.createElement("img");
+    mediaElement.alt = "Selected photo preview";
+    mediaElement.style.objectFit = "contain";
+  } else {
+    mediaElement = document.createElement("video");
+    mediaElement.controls = true;
+    mediaElement.playsInline = true;
+  }
+
+  mediaElement.src = window.mediaPreviewObjectUrl;
+  mediaElement.style.width = "100%";
+  mediaElement.style.maxHeight = "350px";
+  mediaElement.style.borderRadius = "10px";
+
+  postMediaPreview.appendChild(mediaElement);
+  postMediaPreview.style.display = "block";
+}
+
+postImageInput.onchange = function () {
+  const file = postImageInput.files[0];
+
+  if (!file) {
+    clearPostMediaPreview();
+    return;
+  }
+
+  postVideoInput.value = "";
+  showPostMediaPreview(file, "image");
+};
+
+postVideoInput.onchange = function () {
+  const file = postVideoInput.files[0];
+
+  if (!file) {
+    clearPostMediaPreview();
+    return;
+  }
+
+  postImageInput.value = "";
+  showPostMediaPreview(file, "video");
+};
 
 
 window.createPost = async function () {
