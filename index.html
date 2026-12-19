@@ -283,7 +283,29 @@ const signupForm = document.getElementById("signupForm");
 const loginTab = document.getElementById("loginTab");
 const signupTab = document.getElementById("signupTab");
 const message = document.getElementById("message");
+  
+const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+const loginEmail = loginForm.querySelector('input[type="email"]');
 
+forgotPasswordLink.addEventListener("click", async function(e) {
+  e.preventDefault();
+
+  const email = loginEmail.value.trim();
+
+  if (!email) {
+    message.textContent = "Please enter your email address first.";
+    loginEmail.focus();
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    message.textContent = "Password reset link sent! Please check your email.";
+  } catch (error) {
+    message.textContent = "Unable to send reset email. Please check your email address and try again.";
+    console.error(error);
+  }
+});
 window.showLogin = function () {
   loginForm.classList.remove("hidden");
   signupForm.classList.add("hidden");
