@@ -6,65 +6,159 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FUN FUN - Welcome</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
 body{
   font-family:Arial,sans-serif;
-  background:linear-gradient(145deg,#080808,#17130b,#080808);
-  color:white;
+  background:#FFFFFF;
+  color:#333333;
   min-height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
   padding:22px;
 }
-.container{width:100%;max-width:420px}
-.logo{text-align:center;margin-bottom:28px}
+
+.container{
+  width:100%;
+  max-width:420px;
+}
+
+.logo{
+  text-align:center;
+  margin-bottom:28px;
+}
+
 .logo h1{
   font-size:43px;
   letter-spacing:3px;
-  color:#e8bd57;
-  text-shadow:0 0 20px #b8862b66;
+  font-weight:900;
+  background:linear-gradient(90deg,#ff304f,#a855f7,#258bff,#888888);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
-.logo p{color:#b9b1a0;margin-top:8px;font-size:13px}
+
+.logo p{
+  color:#666666;
+  margin-top:8px;
+  font-size:13px;
+}
+
 .card{
-  background:#15130f;
-  border:1px solid #80652e;
+  background:#FFFFFF;
+  border:1px solid #EEEEEE;
   border-radius:22px;
   padding:28px 23px;
-  box-shadow:0 15px 45px #0009;
+  box-shadow:0 8px 30px rgba(0,0,0,0.08);
 }
-.tabs{display:flex;gap:10px;margin-bottom:25px}
+
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:25px;
+}
+
 .tabs button{
-  flex:1;padding:13px;border-radius:10px;
-  border:1px solid #80652e;
-  background:#211d14;color:#d8c69d;
-  font-size:15px;font-weight:bold;
+  flex:1;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid #2878E8;
+  background:#FFFFFF;
+  color:#2878E8;
+  font-size:15px;
+  font-weight:bold;
 }
+
 .tabs button.active{
-  background:linear-gradient(90deg,#b8872e,#f3d27b);
-  color:#171008;border:none;
+  background:#2878E8;
+  color:#FFFFFF;
+  border:1px solid #2878E8;
 }
-h2{text-align:center;font-size:25px;margin-bottom:8px}
-.subtitle{text-align:center;color:#aaa18f;font-size:13px;margin-bottom:25px}
-.field{margin-bottom:17px}
-label{display:block;color:#d8c69d;font-size:13px;margin-bottom:8px}
+
+h2{
+  text-align:center;
+  font-size:25px;
+  margin-bottom:8px;
+  color:#333333;
+}
+
+.subtitle{
+  text-align:center;
+  color:#777777;
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+.field{
+  margin-bottom:17px;
+}
+
+label{
+  display:block;
+  color:#444444;
+  font-size:13px;
+  margin-bottom:8px;
+}
+
 input{
-  width:100%;padding:14px;
-  border-radius:10px;border:1px solid #51452d;
-  background:#0d0d0c;color:white;font-size:15px;
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #DDDDDD;
+  background:#FFFFFF;
+  color:#333333;
+  font-size:15px;
   outline:none;
 }
-input:focus{border-color:#e8bd57}
-.main-btn{
-  width:100%;padding:15px;margin-top:8px;
-  border:0;border-radius:10px;
-  background:linear-gradient(90deg,#b8872e,#f3d27b);
-  color:#171008;font-weight:bold;font-size:16px;
+
+input:focus{
+  border-color:#2878E8;
+  box-shadow:0 0 5px rgba(40,120,232,0.15);
 }
-.note{text-align:center;color:#918878;font-size:12px;margin-top:22px;line-height:1.6}
-.hidden{display:none}
-.message{text-align:center;color:#f3d27b;font-size:13px;margin-top:15px;line-height:1.5}
-footer{text-align:center;color:#756e60;font-size:11px;margin-top:22px}
+
+.main-btn{
+  width:100%;
+  padding:15px;
+  margin-top:8px;
+  border:0;
+  border-radius:10px;
+  background:#2878E8;
+  color:#FFFFFF;
+  font-weight:bold;
+  font-size:16px;
+}
+
+.note{
+  text-align:center;
+  color:#777777;
+  font-size:12px;
+  margin-top:22px;
+  line-height:1.6;
+}
+
+.hidden{
+  display:none;
+}
+
+.message{
+  text-align:center;
+  color:#2878E8;
+  font-size:13px;
+  margin-top:15px;
+  line-height:1.5;
+}
+
+footer{
+  text-align:center;
+  color:#888888;
+  font-size:11px;
+  margin-top:22px;
+}
 </style>
 </head>
 <body>
