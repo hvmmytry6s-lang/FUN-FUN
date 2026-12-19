@@ -189,17 +189,81 @@ nav a svg{
   <p>Your world. Your people. Your FUN FUN.</p>
 </section>
 
-<section class="create">
-  <h3>What's on your mind?</h3>
-  <p>Share your moments with the FUN FUN community.</p>
-  <textarea id="postText" placeholder="Write something..." rows="4"></textarea>
+
+<section class="create" style="background:#ffffff; padding:20px; border-radius:20px; margin:15px 0; box-shadow:0 4px 18px rgba(0,0,0,0.06);">
+
+  <h3 style="margin:0 0 16px; font-size:21px; color:#252535;">
+    Create Post
+  </h3>
+
+  <textarea
+    id="postText"
+    placeholder="What's on your mind?"
+    rows="4"
+    style="width:100%; box-sizing:border-box; padding:15px; border:1px solid #e5e7eb; border-radius:14px; font-size:15px; background:#fafafa; outline:none; resize:vertical; margin-bottom:16px;"
+  ></textarea>
+
   <input
-  type="file"
-  id="postImage"
-  accept="image/*"
->
-<button onclick="createPost()">Post</button>
-  </section> 
+    type="file"
+    id="postImage"
+    accept="image/*"
+    style="display:none;"
+  >
+
+  <input
+    type="file"
+    id="postVideo"
+    accept="video/*"
+    style="display:none;"
+  >
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+
+    <button
+      type="button"
+      onclick="document.getElementById('postImage').click()"
+      style="border:1px solid #cfe3ff; border-radius:15px; padding:16px 8px; background:#edf5ff; color:#2878dc; display:flex; flex-direction:column; align-items:center; gap:8px;"
+    >
+      <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="m21 15-5-5L5 21"/>
+        <path d="M19 3v6M16 6h6"/>
+      </svg>
+      <strong style="font-size:15px;">Add Photo</strong>
+      <span style="font-size:11px;">Choose from gallery</span>
+    </button>
+
+    <button
+      type="button"
+      onclick="document.getElementById('postVideo').click()"
+      style="border:1px solid #dfd1ff; border-radius:15px; padding:16px 8px; background:#f3edff; color:#8050d5; display:flex; flex-direction:column; align-items:center; gap:8px;"
+    >
+      <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="13" height="14" rx="2"/>
+        <path d="m16 10 5-3v10l-5-3z"/>
+        <path d="m8 9 4 3-4 3z"/>
+      </svg>
+      <strong style="font-size:15px;">Add Video</strong>
+      <span style="font-size:11px;">Choose a video</span>
+    </button>
+
+  </div>
+
+  <div
+    id="mediaPreview"
+    style="display:none; margin-bottom:16px; padding:12px; border:1px solid #e5e7eb; border-radius:14px; background:#fafafa;"
+  ></div>
+
+  <button
+    type="button"
+    onclick="createPost()"
+    style="width:100%; padding:15px; border:0; border-radius:14px; background:linear-gradient(110deg,#8050e8,#6036c5); color:white; font-size:16px; font-weight:bold;"
+  >
+    Share Post
+  </button>
+
+</section>
 
 <section class="feed">
   <div class="post">
