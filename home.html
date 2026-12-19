@@ -813,6 +813,80 @@ window.createPost = async function () {
     alert("Post failed: " + error.message);
   }
 };
+  
+
+// FUN FUN Photo & Video Preview System
+
+let mediaPreviewObjectUrl = null;
+
+function showMediaPreview(file, type) {
+  const preview = document.getElementById("mediaPreview");
+
+  if (!preview) return;
+
+  // Remove previous preview URL
+  if (mediaPreviewObjectUrl) {
+    URL.revokeObjectURL(mediaPreviewObjectUrl);
+  }
+
+  mediaPreviewObjectUrl = URL.createObjectURL(file);
+
+  preview.innerHTML = "";
+  preview.style.display = "block";
+
+  const title = document.createElement("p");
+  title.textContent = type === "image" ? "Photo Preview" : "Video Preview";
+  title.style.fontWeight = "bold";
+  title.style.margin = "0 0 10px";
+  title.style.color = "#7047d7";
+
+  preview.appendChild(title);
+
+  if (type === "image") {
+    const image = document.createElement("img");
+    image.src = mediaPreviewObjectUrl;
+    image.alt = "Selected Photo";
+    image.style.width = "100%";
+    image.style.maxHeight = "350px";
+    image.style.objectFit = "contain";
+    image.style.borderRadius = "12px";
+
+    preview.appendChild(image);
+
+  } else {
+    const video = document.createElement("video");
+    video.src = mediaPreviewObjectUrl;
+    video.controls = true;
+    video.playsInline = true;
+    video.style.width = "100%";
+    video.style.maxHeight = "350px";
+    video.style.borderRadius = "12px";
+
+    preview.appendChild(video);
+  }
+}
+
+// Photo Selection
+document.getElementById("postImage").addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  document.getElementById("postVideo").value = "";
+
+  showMediaPreview(file, "image");
+});
+
+// Video Selection
+document.getElementById("postVideo").addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  document.getElementById("postImage").value = "";
+
+  showMediaPreview(file, "video");
+});
 
   const postsQuery = query(
     collection(db, "posts"),
