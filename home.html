@@ -239,7 +239,7 @@ nav a svg{
       onclick="document.getElementById('postVideo').click()"
       style="border:1px solid #dfd1ff; border-radius:15px; padding:16px 8px; background:#f3edff; color:#8050d5; display:flex; flex-direction:column; align-items:center; gap:8px;"
     >
-      <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="5" width="13" height="14" rx="2"/>
         <path d="m16 10 5-3v10l-5-3z"/>
         <path d="m8 9 4 3-4 3z"/>
@@ -827,10 +827,10 @@ window.createPost = async function () {
       mediaPreview.style.display = "none";
     }
 
-    if (mediaPreviewObjectUrl) {
-      URL.revokeObjectURL(mediaPreviewObjectUrl);
-      mediaPreviewObjectUrl = null;
-    }
+    if (window.mediaPreviewObjectUrl) {
+  URL.revokeObjectURL(window.mediaPreviewObjectUrl);
+  window.mediaPreviewObjectUrl = null;
+}
 
     alert("Post published successfully!");
 
