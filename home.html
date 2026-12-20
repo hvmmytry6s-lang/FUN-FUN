@@ -1141,12 +1141,33 @@ postHeader.appendChild(postActions);
 post.appendChild(postHeader);
 post.appendChild(moreMenu);
 
-// Photo / Video Display
 
-if (data.imageUrl) {
+// Post Description - Show First
+post.appendChild(paragraph);
+
+// Photo / Video Display
+if (data.mediaType === "video" && data.mediaUrl) {
+
+  const postVideo = document.createElement("video");
+
+  postVideo.src = data.mediaUrl;
+  postVideo.controls = true;
+  postVideo.playsInline = true;
+  postVideo.preload = "metadata";
+
+  postVideo.style.width = "100%";
+  postVideo.style.maxHeight = "450px";
+  postVideo.style.objectFit = "contain";
+  postVideo.style.borderRadius = "10px";
+  postVideo.style.marginBottom = "12px";
+
+  post.appendChild(postVideo);
+
+} else if (data.imageUrl || data.mediaUrl) {
+
   const postImage = document.createElement("img");
 
-  postImage.src = data.imageUrl;
+  postImage.src = data.imageUrl || data.mediaUrl;
   postImage.alt = "FUN FUN Post Image";
 
   postImage.style.width = "100%";
@@ -1157,19 +1178,12 @@ if (data.imageUrl) {
 
   post.appendChild(postImage);
 
-} else {
-  const mediaPlaceholder = document.createElement("div");
+} else if (data.mediaType === "video") {
 
-  mediaPlaceholder.textContent = "Photo / Video";
-  mediaPlaceholder.style.width = "100%";
-  mediaPlaceholder.style.minHeight = "180px";
-  mediaPlaceholder.style.background = "#f3f4f6";
-  mediaPlaceholder.style.color = "#777";
-  mediaPlaceholder.style.display = "flex";
-  mediaPlaceholder.style.alignItems = "center";
-  mediaPlaceholder.style.justifyContent = "center";
-  mediaPlaceholder.style.borderRadius = "10px";
-  mediaPlaceholder.style.marginBottom = "12px";
+  const mediaPlaceholder = document.createElement("div");
+  mediaPlaceholder.textContent = "Video is unavailable";
+  mediaPlaceholder.style.padding = "20px";
+  mediaPlaceholder.style.textAlign = "center";
 
   post.appendChild(mediaPlaceholder);
 }
