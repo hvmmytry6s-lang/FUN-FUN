@@ -768,6 +768,7 @@ function clearPostMediaPreview() {
   }
 }
 
+
 function showPostMediaPreview(file, mediaType) {
   clearPostMediaPreview();
 
@@ -775,25 +776,46 @@ function showPostMediaPreview(file, mediaType) {
 
   window.mediaPreviewObjectUrl = URL.createObjectURL(file);
 
-  let mediaElement;
+  postMediaPreview.style.display = "block";
 
   if (mediaType === "image") {
-    mediaElement = document.createElement("img");
-    mediaElement.alt = "Selected photo preview";
-    mediaElement.style.objectFit = "contain";
+    const imageElement = document.createElement("img");
+
+    imageElement.src = window.mediaPreviewObjectUrl;
+    imageElement.alt = "Selected photo preview";
+    imageElement.style.width = "100%";
+    imageElement.style.maxHeight = "350px";
+    imageElement.style.objectFit = "contain";
+    imageElement.style.borderRadius = "10px";
+
+    postMediaPreview.appendChild(imageElement);
+
   } else {
-    mediaElement = document.createElement("video");
-    mediaElement.controls = true;
-    mediaElement.playsInline = true;
+    const videoElement = document.createElement("video");
+
+    videoElement.src = window.mediaPreviewObjectUrl;
+    videoElement.controls = true;
+    videoElement.playsInline = true;
+    videoElement.preload = "auto";
+    videoElement.muted = true;
+
+    videoElement.style.width = "100%";
+    videoElement.style.maxHeight = "350px";
+    videoElement.style.objectFit = "contain";
+    videoElement.style.borderRadius = "10px";
+
+    videoElement.addEventListener("loadeddata", function () {
+      videoElement.currentTime = 0;
+    }, { once: true });
+
+    videoElement.addEventListener("seeked", function () {
+      videoElement.pause();
+      videoElement.muted = false;
+    }, { once: true });
+
+    postMediaPreview.appendChild(videoElement);
+    videoElement.load();
   }
-
-  mediaElement.src = window.mediaPreviewObjectUrl;
-  mediaElement.style.width = "100%";
-  mediaElement.style.maxHeight = "350px";
-  mediaElement.style.borderRadius = "10px";
-
-  postMediaPreview.appendChild(mediaElement);
-  postMediaPreview.style.display = "block";
 }
 
 postImageInput.onchange = function () {
@@ -1188,7 +1210,6 @@ if (data.mediaType === "video" && data.mediaUrl) {
   post.appendChild(mediaPlaceholder);
 }
 
-post.appendChild(paragraph);
 
  
 // Comment System
