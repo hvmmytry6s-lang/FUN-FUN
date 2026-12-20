@@ -1313,6 +1313,22 @@ moreButton.addEventListener("click", () => {
 
 
 // Add Profile Photo and Name
+
+profileAvatar.style.cursor = "pointer";
+heading.style.cursor = "pointer";
+
+profileAvatar.addEventListener("click", () => {
+  if (data.uid) {
+    window.openOtherProfile(data.uid);
+  }
+});
+
+heading.addEventListener("click", () => {
+  if (data.uid) {
+    window.openOtherProfile(data.uid);
+  }
+});
+
 profileInfo.appendChild(profileAvatar);
 profileInfo.appendChild(heading);
 
