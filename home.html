@@ -622,6 +622,7 @@ resultsDiv.appendChild(card);
   };
 
 
+
 window.openOtherProfile = async function (userId) {
   try {
     const profileRef = doc(db, "users", userId);
@@ -634,30 +635,103 @@ window.openOtherProfile = async function (userId) {
 
     const profileData = profileSnap.data();
 
-    
     document.getElementById("otherProfileName").textContent =
       profileData.displayName || "FUN FUN User";
 
     document.getElementById("otherProfileBio").textContent =
       profileData.bio || "No bio available";
+
+    const photo = document.getElementById("otherProfilePhoto");
+    const photoUrl =
+      profileData.photoURL ||
+      profileData.photoUrl ||
+      profileData.avatarUrl ||
+      "";
+
+    if (photoUrl) {
+      photo.src = photoUrl;
+      photo.style.display = "block";
+    } else {
+      photo.style.display = "none";
+    }
+
+    const allPosts = await getDocs(collection(db, "posts"));
+
+    const userPosts = [];
+
+    allPosts.forEach((postDoc) => {
+      const postData = postDoc.data();
+
+      if (postData.uid === userId) {
+        userPosts.push(postData);
+      }
+    });
+
+    document.getElementById("otherPostsCount").textContent =
+      userPosts.length;
+
+    const followers = profileData.followers || [];
+    const followingList = profileData.following || [];
+
+    document.getElementById("otherFollowersCount").textContent =
+      followers.length;
+
+    document.getElementById("otherFollowingCount").textContent =
+      followingList.length;
+
+    const postsContainer =
+      document.getElementById("otherProfilePosts");
+
+    postsContainer.innerHTML = "";
+
+    userPosts.forEach((post) => {
+      const postCard = document.createElement("div");
+      postCard.className = "post";
+
+      if (post.text) {
+        const postText = document.createElement("p");
+        postText.textContent = post.text;
+        postCard.appendChild(postText);
+      }
+
+      const mediaUrl = post.mediaUrl || post.imageUrl || "";
+
+      if (mediaUrl && post.mediaType === "video") {
+        const video = document.createElement("video");
+        video.src = mediaUrl;
+        video.controls = true;
+        video.playsInline = true;
+        video.style.width = "100%";
+        postCard.appendChild(video);
+
+      } else if (mediaUrl) {
+        const image = document.createElement("img");
+        image.src = mediaUrl;
+        image.alt = "Post image";
+        image.style.width = "100%";
+        postCard.appendChild(image);
+      }
+
+      postsContainer.appendChild(postCard);
+    });
+
     const currentUserRef = doc(db, "users", user.uid);
-const currentUserSnap = await getDoc(currentUserRef);
+    const currentUserSnap = await getDoc(currentUserRef);
 
-const following = currentUserSnap.exists()
-  ? currentUserSnap.data().following || []
-  : [];
+    const currentFollowing = currentUserSnap.exists()
+      ? currentUserSnap.data().following || []
+      : [];
 
-const followButton = document.getElementById("followButton");
+    const followButton = document.getElementById("followButton");
 
-followButton.textContent = following.includes(userId)
-  ? "Unfollow"
-  : "Follow";
+    followButton.textContent =
+      currentFollowing.includes(userId) ? "Unfollow" : "Follow";
 
-followButton.disabled = false;
+    followButton.disabled = false;
 
-followButton.onclick = function () {
-  window.followUser(userId);
-};
+    followButton.onclick = function () {
+      window.followUser(userId);
+    };
 
     document.getElementById("otherProfile").style.display = "block";
 
@@ -666,9 +740,11 @@ followButton.onclick = function () {
     });
 
   } catch (error) {
+    console.error("Profile loading failed:", error);
     alert("Profile loading failed: " + error.message);
   }
 };
+
 
 window.closeOtherProfile = function () {
   document.getElementById("otherProfile").style.display = "none";
