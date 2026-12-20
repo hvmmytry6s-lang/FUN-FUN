@@ -1238,12 +1238,31 @@ if (data.mediaType === "video" && data.mediaUrl) {
   postVideo.controls = true;
   postVideo.playsInline = true;
   postVideo.preload = "metadata";
+  postVideo.muted = true;
+
+  // Cloudinary video থেকে প্রথম ফ্রেমের thumbnail তৈরি
+  let thumbnailUrl = data.mediaUrl;
+
+  if (thumbnailUrl.includes("/video/upload/")) {
+    thumbnailUrl = thumbnailUrl.replace(
+      "/video/upload/",
+      "/video/upload/so_0,f_jpg/"
+    );
+
+    thumbnailUrl = thumbnailUrl.replace(
+      /\.(mp4|mov|webm|m4v)(\?.*)?$/i,
+      ".jpg$2"
+    );
+
+    postVideo.poster = thumbnailUrl;
+  }
 
   postVideo.style.width = "100%";
   postVideo.style.maxHeight = "450px";
   postVideo.style.objectFit = "contain";
   postVideo.style.borderRadius = "10px";
   postVideo.style.marginBottom = "12px";
+  postVideo.style.backgroundColor = "#000";
 
   post.appendChild(postVideo);
 
@@ -1271,8 +1290,6 @@ if (data.mediaType === "video" && data.mediaUrl) {
 
   post.appendChild(mediaPlaceholder);
 }
-
-
  
 // Comment System
 const commentSection = document.createElement("div");
