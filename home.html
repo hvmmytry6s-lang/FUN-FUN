@@ -1203,18 +1203,25 @@ moreMenu.style.background = "#f5f5f5";
 moreMenu.style.borderRadius = "8px";
 moreMenu.style.marginBottom = "10px";
 
+
 function createPostMenuButton(label) {
   const button = document.createElement("button");
   button.textContent = label;
   button.style.display = "block";
   button.style.width = "100%";
-  button.style.padding = "10px";
+  button.style.padding = "12px";
   button.style.textAlign = "left";
   button.style.border = "none";
-  button.style.background = "transparent";
+  button.style.borderBottom = "1px solid #dddddd";
+  button.style.background = "#ffffff";
+  button.style.color = "#222222";
+  button.style.fontSize = "16px";
+  button.style.fontWeight = "600";
   button.style.cursor = "pointer";
+  button.style.opacity = "1";
   return button;
 }
+
 
 // Edit and Delete for Own Posts
 if (auth.currentUser && data.uid === auth.currentUser.uid) {
