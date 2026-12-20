@@ -1126,16 +1126,54 @@ likeRow.appendChild(likeCount);
 const postHeader = document.createElement("div");
 
 postHeader.style.display = "flex";
-postHeader.style.justifyContent = "space-between";
 postHeader.style.alignItems = "center";
+postHeader.style.justifyContent = "space-between";
 postHeader.style.width = "100%";
-postHeader.style.gap = "12px";
+postHeader.style.gap = "10px";
 postHeader.style.marginBottom = "12px";
 
+// Profile Information
+const profileInfo = document.createElement("div");
+
+profileInfo.style.display = "flex";
+profileInfo.style.alignItems = "center";
+profileInfo.style.gap = "10px";
+profileInfo.style.flex = "1";
+profileInfo.style.minWidth = "0";
+
+// Profile Photo
+const profileAvatar = document.createElement("img");
+
+profileAvatar.src = "https://via.placeholder.com/50";
+profileAvatar.style.width = "45px";
+profileAvatar.style.height = "45px";
+profileAvatar.style.borderRadius = "50%";
+profileAvatar.style.objectFit = "cover";
+profileAvatar.style.flexShrink = "0";
+
+// Load User Profile Photo
+if (data.uid) {
+  getDoc(doc(db, "users", data.uid)).then((userDoc) => {
+    if (userDoc.exists()) {
+      const userData = userDoc.data();
+
+      profileAvatar.src =
+        userData.photoURL ||
+        userData.profilePhotoURL ||
+        "https://via.placeholder.com/50";
+    }
+  }).catch((error) => {
+    console.log("Profile photo error:", error);
+  });
+}
+
+// Profile Name
 heading.style.textAlign = "left";
 heading.style.margin = "0";
+heading.style.fontSize = "16px";
 heading.style.flex = "1";
 
+// Follow and Menu
 const postActions = document.createElement("div");
 
 postActions.style.display = "flex";
@@ -1170,13 +1208,18 @@ moreButton.addEventListener("click", () => {
     moreMenu.style.display === "none" ? "block" : "none";
 });
 
+// Add Profile Photo and Name
+profileInfo.appendChild(profileAvatar);
+profileInfo.appendChild(heading);
+
+// Follow Button
 if (data.uid !== auth.currentUser?.uid) {
   postActions.appendChild(followButton);
 }
 
 postActions.appendChild(moreButton);
 
-postHeader.appendChild(heading);
+postHeader.appendChild(profileInfo);
 postHeader.appendChild(postActions);
 
 post.appendChild(postHeader);
