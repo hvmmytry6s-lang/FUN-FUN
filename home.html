@@ -797,6 +797,37 @@ document.getElementById("followingCount").textContent =
       document.getElementById("newName").value =
         user.displayName || "";
     }
+      
+    const myPostsSnapshot = await getDocs(
+      collection(db, "posts")
+    );
+
+    const myPostIds = [];
+
+    myPostsSnapshot.forEach((postDoc) => {
+      const postData = postDoc.data();
+
+      if (postData.uid === user.uid) {
+        myPostIds.push(postDoc.id);
+      }
+    });
+
+    document.getElementById("myPostsCount").textContent =
+      myPostIds.length;
+
+    let myTotalLikes = 0;
+
+    for (const postId of myPostIds) {
+      const likesSnapshot = await getDocs(
+        collection(db, "posts", postId, "likes")
+      );
+
+      myTotalLikes += likesSnapshot.size;
+    }
+
+    document.getElementById("myLikesCount").textContent =
+      myTotalLikes;
+
   } catch (error) {
     alert("Profile loading failed: " + error.message);
   }
