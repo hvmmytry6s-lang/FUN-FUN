@@ -413,6 +413,12 @@ nav a svg{
 
     <br><br>
 
+    <button
+  type="button"
+  onclick="document.getElementById('profilePhotoInput').click()"
+  style="border:none; background:#8b45c6; color:white; border-radius:50%; width:32px; height:32px; cursor:pointer;">
+  ✎
+</button>
     <input
   type="file"
   id="profilePhotoInput"
@@ -856,7 +862,19 @@ window.openOtherProfile = async function (userId) {
     }
 
     const profileData = profileSnap.data();
+    
+const coverBox = document.getElementById("coverPhotoBox");
 
+if (profileData.coverPhotoURL) {
+  coverBox.style.backgroundImage =
+    `url("${profileData.coverPhotoURL}")`;
+  coverBox.style.backgroundSize = "cover";
+  coverBox.style.backgroundPosition = "center";
+  coverBox.querySelector("span").style.display = "none";
+} else {
+  coverBox.style.backgroundImage = "none";
+  coverBox.querySelector("span").style.display = "block";
+}
     document.getElementById("otherProfileName").textContent =
       profileData.displayName || "FUN FUN User";
 
