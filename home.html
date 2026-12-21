@@ -690,6 +690,27 @@ if (photoFile) {
 
   photoURL = result.secure_url;
 }
+      if (coverFile) {
+  const coverFormData = new FormData();
+  coverFormData.append("file", coverFile);
+  coverFormData.append("upload_preset", "funfun_upload");
+
+  const coverResponse = await fetch(
+    "https://api.cloudinary.com/v1_1/tiscaud7/image/upload",
+    {
+      method: "POST",
+      body: coverFormData
+    }
+  );
+
+  const coverResult = await coverResponse.json();
+
+  if (!coverResponse.ok) {
+    throw new Error(coverResult.error?.message || "Cover photo upload failed");
+  }
+
+  coverURL = coverResult.secure_url;
+}
       await updateProfile(user, {
         displayName: newName
       });
