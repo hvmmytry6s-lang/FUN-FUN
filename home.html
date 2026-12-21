@@ -781,6 +781,14 @@ window.openOtherProfile = async function (userId) {
 window.closeOtherProfile = function () {
   document.getElementById("otherProfile").style.display = "none";
 };
+  window.openProfilePhoto = function () {
+  const photo = document.getElementById("profilePhoto");
+  const modal = document.getElementById("photoModal");
+  const enlarged = document.getElementById("enlargedPhoto");
+
+  enlarged.src = photo.src;
+  modal.style.display = "flex";
+};
   
 window.followUser = async function (userId, buttonElement) {
   const button = buttonElement || document.getElementById("followButton");
