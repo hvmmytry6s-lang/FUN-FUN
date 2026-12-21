@@ -375,6 +375,31 @@ nav a svg{
 
  
 <section class="profile" id="profile">
+  <div style="margin-bottom:25px;">
+
+  <div id="coverPhotoBox"
+    onclick="document.getElementById('coverPhotoInput').click()"
+    style="width:100%; height:140px; background:#e8ddf5; border-radius:12px; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+
+    <span style="color:#7139a8; font-weight:bold;">Cover Photo</span>
+
+  </div>
+
+  <input
+    type="file"
+    id="coverPhotoInput"
+    accept="image/*"
+    style="display:none;"
+  >
+
+  <div style="text-align:right; margin-top:8px;">
+    <button type="button"
+      onclick="document.getElementById('coverPhotoInput').click()">
+      ✎ Edit Cover
+    </button>
+  </div>
+
+</div>
   <h2>My Profile</h2>
 
   <!-- Profile Photo -->
@@ -632,6 +657,8 @@ onAuthStateChanged(auth, async (user) => {
     const bio = document.getElementById("userBio").value.trim();
       const photoInput = document.getElementById("profilePhotoInput");
 const photoFile = photoInput.files[0];
+      const coverInput = document.getElementById("coverPhotoInput");
+const coverFile = coverInput.files[0];
 
     if (!newName) {
       alert("Please enter your name!");
@@ -640,6 +667,7 @@ const photoFile = photoInput.files[0];
 
     try {
       let photoURL = "";
+      let coverURL = "";
 
 if (photoFile) {
   const formData = new FormData();
