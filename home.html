@@ -775,34 +775,7 @@ if (photoFile) {
     const profileRef = doc(db, "users", user.uid);
     const profileSnap = await getDoc(profileRef);
       
-    const currentProfileData = profileSnap.exists()
-      ? profileSnap.data()
-      : {};
 
-    if (!currentProfileData.settings) {
-      await setDoc(profileRef, {
-        displayName: currentProfileData.displayName ||
-          user.displayName || "FUN FUN User",
-        email: user.email || "",
-        settings: {
-          account: {
-            privateAccount: false
-          },
-          privacy: {
-            whoCanFollow: "everyone",
-            whoCanSeePosts: "everyone",
-            whoCanMessage: "everyone"
-          },
-          notifications: {
-            likes: true,
-            comments: true,
-            followers: true,
-            messages: true
-          },
-          language: "English"
-        }
-      }, { merge: true });
-    }
     if (profileSnap.exists()) {
       const profileData = profileSnap.data();
       document.getElementById("followersCount").textContent =
