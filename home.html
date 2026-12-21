@@ -720,11 +720,19 @@ if (photoFile) {
       await setDoc(doc(db, "users", user.uid), {
   displayName: newName,
   bio: bio,
-  ...(photoURL ? { photoURL: photoURL } : {})
+  ...(photoURL ? { photoURL: photoURL } : {}),
+...(coverURL ? { coverPhotoURL: coverURL } : {})
 }, { merge: true });
       document.getElementById("profileName").textContent = newName;
       if (photoURL) {
   document.getElementById("profilePhoto").src = photoURL;
+}
+      if (coverURL) {
+  document.getElementById("coverPhotoBox").style.backgroundImage =
+    `url("${coverURL}")`;
+  document.getElementById("coverPhotoBox").style.backgroundSize = "cover";
+  document.getElementById("coverPhotoBox").style.backgroundPosition = "center";
+  document.getElementById("coverPhotoBox").querySelector("span").style.display = "none";
 }
       document.getElementById("profileBioDisplay").textContent =
     bio || "No bio available";
