@@ -813,12 +813,13 @@ window.openOtherProfile = async function (userId) {
       profileData.avatarUrl ||
       "";
 
-    if (photoUrl) {
-      photo.src = photoUrl;
-      photo.style.display = "block";
-    } else {
-      photo.style.display = "none";
-    }
+  if (photoUrl) {
+  photo.src = photoUrl;
+} else {
+  photo.src = "https://via.placeholder.com/110";
+}
+
+photo.style.display = "block";
 
     const allPosts = await getDocs(collection(db, "posts"));
 
