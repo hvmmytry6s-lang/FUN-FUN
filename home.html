@@ -293,7 +293,7 @@ nav a svg{
   <!-- Profile Photo -->
   <div style="text-align:center; margin-bottom:15px;">
     <img
-      id="profilePhoto" onclick="openProfilePhoto()"
+     id="profilePhoto" onclick="document.getElementById('profilePhotoInput').click()"
       src="https://via.placeholder.com/100"
       alt="Profile Photo"
       style="width:110px; height:110px; border-radius:50%; object-fit:cover; border:2px solid #ddd;"
@@ -302,10 +302,11 @@ nav a svg{
     <br><br>
 
     <input
-      type="file"
-      id="profilePhotoInput"
-      accept="image/*"
-    >
+  type="file"
+  id="profilePhotoInput"
+  accept="image/*"
+  style="display:none;"
+>
   </div>
 
   <!-- Name -->
@@ -525,6 +526,8 @@ onAuthStateChanged(auth, async (user) => {
     window.saveProfile = async function () {
     const newName = document.getElementById("newName").value.trim();
     const bio = document.getElementById("userBio").value.trim();
+      const photoInput = document.getElementById("profilePhotoInput");
+const photoFile = photoInput.files[0];
 
     if (!newName) {
       alert("Please enter your name!");
@@ -532,6 +535,29 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     try {
+      let photoURL = "";
+
+if (photoFile) {
+  const formData = new FormData();
+  formData.append("file", photoFile);
+  formData.append("upload_preset", "funfun_upload");
+
+  const response = await fetch(
+    "https://api.cloudinary.com/v1_1/tiscaud7/image/upload",
+    {
+      method: "POST",
+      body: formData
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error?.message || "Photo upload failed");
+  }
+
+  photoURL = result.secure_url;
+}
       await updateProfile(user, {
         displayName: newName
       });
@@ -539,11 +565,14 @@ onAuthStateChanged(auth, async (user) => {
       await user.reload();
 
       await setDoc(doc(db, "users", user.uid), {
-        displayName: newName,
-        bio: bio
-      }, { merge: true });
-
+  displayName: newName,
+  bio: bio,
+  ...(photoURL ? { photoURL: photoURL } : {})
+}, { merge: true });
       document.getElementById("profileName").textContent = newName;
+      if (photoURL) {
+  document.getElementById("profilePhoto").src = photoURL;
+}
       document.getElementById("profileBioDisplay").textContent =
     bio || "No bio available";
       alert("Profile saved successfully!");
