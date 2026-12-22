@@ -393,7 +393,15 @@ nav a svg{
   </div>
 
 </div>
-  <h2>My Profile</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+    <h2>My Profile</h2>
+
+    <button type="button"
+      onclick="window.openSettings()"
+      style="background:#8b45c6; color:white; border:none; border-radius:50%; width:40px; height:40px; font-size:22px; cursor:pointer;">
+      ⚙
+    </button>
+  </div>
 
   <!-- Profile Photo -->
   <div style="text-align:center; margin-bottom:15px;">
@@ -478,7 +486,22 @@ nav a svg{
 <button onclick="saveProfile()">Save Profile</button>
 </section>
 
+<section id="settings" class="profile" style="display:none;">
+  <h2>Settings</h2>
 
+  <button type="button" onclick="window.closeSettings()">
+    ← Back to Profile
+  </button>
+
+  <div style="margin-top:20px;">
+    <button type="button">Account Settings</button>
+    <button type="button">Privacy</button>
+    <button type="button">Password & Security</button>
+    <button type="button">Notifications</button>
+    <button type="button">Help Center</button>
+    <button type="button">About FUN FUN</button>
+  </div>
+</section>
 
   <section id="friends" class="profile">
   <h2>Find Friends</h2>
@@ -674,6 +697,23 @@ onAuthStateChanged(auth, async (user) => {
     window.location.href = "index.html";
     return;
   }
+  window.openSettings = function () {
+  document.getElementById("profile").style.display = "none";
+  document.getElementById("settings").style.display = "block";
+
+  document.getElementById("settings").scrollIntoView({
+    behavior: "smooth"
+  });
+};
+
+window.closeSettings = function () {
+  document.getElementById("settings").style.display = "none";
+  document.getElementById("profile").style.display = "block";
+
+  document.getElementById("profile").scrollIntoView({
+    behavior: "smooth"
+  });
+};
     window.saveProfile = async function () {
     const newName = document.getElementById("newName").value.trim();
     const bio = document.getElementById("userBio").value.trim();
