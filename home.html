@@ -1715,7 +1715,15 @@ window.createPost = async function () {
   URL.revokeObjectURL(window.mediaPreviewObjectUrl);
   window.mediaPreviewObjectUrl = null;
 }
+const previewCaption = document.getElementById("previewPostCaption");
+if (previewCaption) {
+  previewCaption.value = "";
+}
 
+const postPreviewScreen = document.getElementById("postPreviewScreen");
+if (postPreviewScreen) {
+  postPreviewScreen.style.display = "none";
+}
     alert("Post published successfully!");
 
   } catch (error) {
