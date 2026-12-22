@@ -1317,6 +1317,7 @@ if (profileTitle) {
 
     window.otherProfilePostsData = userPosts;
     window.filterOtherProfilePosts("all");
+    alert("Loaded posts: " + userPosts.length);
 
     const currentUserSnap = await getDoc(
       doc(db, "users", user.uid)
