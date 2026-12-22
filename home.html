@@ -661,6 +661,31 @@ nav a svg{
   style="display:none;"
 >
 
+ <div id="postPreviewScreen" style="display:none;position:fixed;inset:0;background:white;z-index:2000;padding:18px;overflow-y:auto;">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <h2 style="margin:0;color:#222;">Create Post</h2>
+    <button type="button" id="closePostPreview" style="border:0;background:none;font-size:18px;font-weight:bold;color:#333;">Done</button>
+  </div>
+
+  <div id="selectedMediaPreview" style="width:100%;min-height:300px;display:flex;align-items:center;justify-content:center;background:#f5f5f5;border-radius:12px;overflow:hidden;">
+    <img id="selectedPostImage" style="display:none;width:100%;max-height:65vh;object-fit:contain;">
+    <video id="selectedPostVideo" controls playsinline style="display:none;width:100%;max-height:65vh;object-fit:contain;"></video>
+  </div>
+
+  <textarea id="previewPostCaption" placeholder="Write a caption..." style="width:100%;min-height:100px;margin-top:18px;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box;resize:vertical;"></textarea>
+
+  <div style="display:flex;justify-content:space-between;gap:15px;margin-top:20px;">
+    <button type="button" id="savePostDraft" style="flex:1;padding:14px;background:white;color:#333;border:1px solid #ccc;border-radius:10px;font-size:16px;font-weight:bold;">
+      Draft
+    </button>
+
+    <button type="button" id="publishPreviewPost" style="flex:1;padding:14px;background:#2878E8;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;">
+      Post
+    </button>
+  </div>
+
+</div> 
 <nav>
   <a href="#home">
     <span class="nav-icon">
@@ -1569,20 +1594,38 @@ mainMediaInput.addEventListener("change", function () {
   const transfer = new DataTransfer();
   transfer.items.add(file);
 
+  const imagePreview = document.getElementById("selectedPostImage");
+  const videoPreview = document.getElementById("selectedPostVideo");
+  const previewScreen = document.getElementById("postPreviewScreen");
+
   if (file.type.startsWith("image/")) {
     postImageInput.files = transfer.files;
     postVideoInput.value = "";
+
     showPostMediaPreview(file, "image");
+
+    imagePreview.src = window.mediaPreviewObjectUrl;
+    imagePreview.style.display = "block";
+    videoPreview.style.display = "none";
+    videoPreview.src = "";
+
   } else if (file.type.startsWith("video/")) {
     postVideoInput.files = transfer.files;
     postImageInput.value = "";
+
     showPostMediaPreview(file, "video");
+
+    videoPreview.src = window.mediaPreviewObjectUrl;
+    videoPreview.style.display = "block";
+    imagePreview.style.display = "none";
+    imagePreview.src = "";
+
   } else {
     alert("Please select a photo or video.");
     return;
   }
 
-  window.createPost();
+  previewScreen.style.display = "block";
   this.value = "";
 });
   
