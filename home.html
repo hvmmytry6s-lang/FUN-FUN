@@ -1631,17 +1631,22 @@ mainMediaInput.addEventListener("change", function () {
   
 window.createPost = async function () {
   const postText = document.getElementById("postText");
+  const previewCaption = document.getElementById("previewPostCaption");
   const imageInput = document.getElementById("postImage");
   const videoInput = document.getElementById("postVideo");
   const preview = document.getElementById("mediaPreview");
 
-  const text = postText.value.trim();
-  const imageFile = imageInput.files[0];
-  const videoFile = videoInput.files[0];
+  const text = (
+    previewCaption?.value ||
+    postText?.value ||
+    ""
+  ).trim();
+
+  const imageFile = imageInput?.files?.[0];
+  const videoFile = videoInput?.files?.[0];
   const mediaFile = imageFile || videoFile;
   const mediaType = imageFile ? "image" : videoFile ? "video" : "";
   const currentUser = auth.currentUser;
-
   if (!currentUser) {
     alert("Please login first!");
     return;
@@ -2356,6 +2361,16 @@ feed.appendChild(post);
     });
   });
 });
+  document.getElementById("publishPreviewPost")
+  ?.addEventListener("click", async function () {
+    this.disabled = true;
+
+    try {
+      await window.createPost();
+    } finally {
+      this.disabled = false;
+    }
+  });
 </script>
 </body>
 </html>
