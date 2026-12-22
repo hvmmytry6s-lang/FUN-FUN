@@ -654,6 +654,12 @@ nav a svg{
   <p>Short videos will appear here soon!</p>
 </section>
   
+<input
+  type="file"
+  id="mainMediaInput"
+  accept="image/*,video/*"
+  style="display:none;"
+>
 
 <nav>
   <a href="#home">
@@ -687,6 +693,10 @@ nav a svg{
     </span>
     <span>Reels</span>
   </a>
+
+  <button type="button" id="mainCreateButton" onclick="document.getElementById('mainMediaInput').click()" style="width:48px;height:48px;min-width:48px;border:0;border-radius:50%;background:#7135A8;color:white;font-size:34px;font-weight:400;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,0.2);">
+    +
+  </button>
 
   <a href="#inbox">
     <span class="nav-icon">
