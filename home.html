@@ -503,8 +503,8 @@ nav a svg{
 
   <div style="display:flex; flex-direction:column;">
 
-  <button type="button" onclick="window.openLanguageSettings()" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
-      Language
+<button type="button" onclick="window.selectLanguage('en')" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
+  English
 </button>
 
     <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Account Settings</button>
@@ -564,13 +564,13 @@ nav a svg{
       English
     </button>
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
-      বাংলা
-    </button>
+    <button type="button" onclick="window.selectLanguage('bn')" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
+  বাংলা
+</button>
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
-      Malay
-    </button>
+    <button type="button" onclick="window.selectLanguage('ms')" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
+  Malay
+</button>
 
   </div>
 
@@ -794,6 +794,18 @@ window.closeGeneralSettings = function () {
   document.getElementById("settings").scrollIntoView({
     behavior: "smooth"
   });
+};
+  window.selectLanguage = async function (language) {
+  try {
+    await setDoc(doc(db, "users", user.uid), {
+      language: language
+    }, { merge: true });
+
+    alert("Language saved successfully!");
+  } catch (error) {
+    console.error("Language save failed:", error);
+    alert("Language could not be saved.");
+  }
 };
   window.openLanguageSettings = function () {
   document.getElementById("generalSettings").style.display = "none";
