@@ -370,7 +370,7 @@ nav a svg{
 </div>
     <div style="position:relative; margin-bottom:15px; min-height:45px;">
 
-  <h2>My Profile</h2>
+  <h2 id="sharedProfileTitle">My Profile</h2>
 
   <button
     type="button"
@@ -800,8 +800,12 @@ function showMainPage(page) {
   }
 
   if (page === "profile") {
-    document.querySelector("#profile").style.display = "block";
+  document.querySelector("#profile").style.display = "block";
+
+  if (user && user.uid) {
+    window.openOtherProfile(user.uid);
   }
+}
 
   if (page === "friends") {
     document.querySelector("#friends").style.display = "block";
@@ -1224,8 +1228,14 @@ window.openOtherProfile = async function (userId) {
 
     const profileData = profileSnap.data();
     const isOwnProfile = userId === user.uid;
+    const profileTitle = document.getElementById("sharedProfileTitle");
+
+if (profileTitle) {
+  profileTitle.textContent = isOwnProfile ? "My Profile" : "Profile";
+}
 
     const profileSection = document.getElementById("profile");
+    const isViewingOtherProfile = !isOwnProfile;
     const coverBox = document.getElementById("coverPhotoBox");
     const profileName = document.getElementById("profileName");
     const profileUserId = document.getElementById("profileUserId");
