@@ -801,12 +801,20 @@ window.closeGeneralSettings = function () {
       language: language
     }, { merge: true });
 
-    alert("Language saved successfully!");
+    localStorage.setItem("funfunLanguage", language);
+
+    alert(
+      language === "bn" ? "ভাষা সফলভাবে সংরক্ষণ হয়েছে!" :
+      language === "ms" ? "Bahasa berjaya disimpan!" :
+      "Language saved successfully!"
+    );
+
   } catch (error) {
     console.error("Language save failed:", error);
     alert("Language could not be saved.");
   }
 };
+
   window.openLanguageSettings = function () {
   document.getElementById("generalSettings").style.display = "none";
   document.getElementById("languageSettings").style.display = "block";
