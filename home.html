@@ -1731,6 +1731,21 @@ if (postPreviewScreen) {
     alert("Post failed: " + error.message);
   }
 };
+  document.getElementById("closePostPreview")
+  ?.addEventListener("click", function () {
+    document.getElementById("postPreviewScreen").style.display = "none";
+
+    const imageInput = document.getElementById("postImage");
+    const videoInput = document.getElementById("postVideo");
+
+    const chooseAgain = confirm("Choose Photo? Press Cancel to choose Video.");
+
+    if (chooseAgain) {
+      imageInput.click();
+    } else {
+      videoInput.click();
+    }
+  });
 
   const postsQuery = query(
     collection(db, "posts"),
