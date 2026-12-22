@@ -393,15 +393,19 @@ nav a svg{
   </div>
 
 </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-    <h2>My Profile</h2>
+    <div style="position:relative; margin-bottom:15px; min-height:45px;">
 
-    <button type="button"
-      onclick="window.openSettings()"
-      style="background:#8b45c6; color:white; border:none; border-radius:50%; width:40px; height:40px; font-size:22px; cursor:pointer;">
-      ⚙
-    </button>
-  </div>
+  <h2>My Profile</h2>
+
+  <button
+    type="button"
+    onclick="window.openSettings()"
+    style="position:absolute; top:0; right:0; background:none; border:none; padding:0; color:#000; font-size:38px; font-weight:bold; line-height:1; cursor:pointer;"
+  >
+    ☰
+  </button>
+
+</div>
 
   <!-- Profile Photo -->
   <div style="text-align:center; margin-bottom:15px;">
@@ -486,21 +490,35 @@ nav a svg{
 <button onclick="saveProfile()">Save Profile</button>
 </section>
 
-<section id="settings" class="profile" style="display:none;">
-  <h2>Settings</h2>
+<section id="settings" class="profile" style="display:none; background:white;">
 
-  <button type="button" onclick="window.closeSettings()">
+  <h2 style="font-size:28px; color:black; font-weight:bold; margin-bottom:20px;">
+    Settings
+  </h2>
+
+  <button type="button" onclick="window.closeSettings()"
+    style="background:none; border:none; color:black; font-size:17px; font-weight:bold; margin-bottom:20px;">
     ← Back to Profile
   </button>
 
-  <div style="margin-top:20px;">
-    <button type="button">Account Settings</button>
-    <button type="button">Privacy</button>
-    <button type="button">Password & Security</button>
-    <button type="button">Notifications</button>
-    <button type="button">Help Center</button>
-    <button type="button">About FUN FUN</button>
+  <div style="display:flex; flex-direction:column;">
+
+    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">General</button>
+
+    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Account Settings</button>
+
+    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Privacy</button>
+
+    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Password & Security</button>
+
+    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Notifications</button>
+
+    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Information</button>
+
+    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Help Center</button>
+
   </div>
+
 </section>
 
   <section id="friends" class="profile">
