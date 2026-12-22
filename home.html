@@ -763,6 +763,49 @@ const db = getFirestore(app);
 };
 
 const feed = document.querySelector(".feed");
+    function showMainPage(page) {
+  document.querySelector("#home").style.display = "none";
+  document.querySelector(".create").style.display = "none";
+  document.querySelector(".feed").style.display = "none";
+  document.querySelector("#profile").style.display = "none";
+  document.querySelector("#friends").style.display = "none";
+  document.querySelector("#videos").style.display = "none";
+
+  if (page === "home") {
+    document.querySelector("#home").style.display = "block";
+    document.querySelector(".create").style.display = "block";
+    document.querySelector(".feed").style.display = "block";
+  }
+
+  if (page === "profile") {
+    document.querySelector("#profile").style.display = "block";
+  }
+
+  if (page === "friends") {
+    document.querySelector("#friends").style.display = "block";
+  }
+
+  if (page === "videos") {
+    document.querySelector("#videos").style.display = "block";
+  }
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+  link.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    const page = this.getAttribute("href").replace("#", "");
+
+    if (page === "inbox") {
+      alert("Inbox page will be added next.");
+      return;
+    }
+
+    showMainPage(page);
+  });
+});
+
+showMainPage("home");
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
