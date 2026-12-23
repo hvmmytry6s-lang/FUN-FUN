@@ -1190,6 +1190,13 @@ window.filterOtherProfilePosts = async function (type) {
       media.playsInline = true;
       media.preload = "metadata";
       media.muted = true;
+      media.addEventListener("click", function () {
+  if (media.webkitEnterFullscreen) {
+    media.webkitEnterFullscreen();
+  } else if (media.requestFullscreen) {
+    media.requestFullscreen();
+  }
+});
 
       const viewsLabel = document.createElement("span");
       viewsLabel.textContent =
