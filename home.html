@@ -1252,6 +1252,35 @@ window.filterOtherProfilePosts = async function (type) {
       media.src = mediaUrl;
       media.alt = "Post image";
     }
+    media.style.cursor = "pointer";
+
+media.addEventListener("click", function () {
+  const viewer = document.createElement("div");
+
+  viewer.style.position = "fixed";
+  viewer.style.inset = "0";
+  viewer.style.width = "100%";
+  viewer.style.height = "100%";
+  viewer.style.background = "black";
+  viewer.style.display = "flex";
+  viewer.style.alignItems = "center";
+  viewer.style.justifyContent = "center";
+  viewer.style.zIndex = "999999";
+
+  const fullImage = document.createElement("img");
+  fullImage.src = mediaUrl;
+  fullImage.style.maxWidth = "100%";
+  fullImage.style.maxHeight = "100%";
+  fullImage.style.objectFit = "contain";
+
+  viewer.appendChild(fullImage);
+
+  viewer.addEventListener("click", function () {
+    viewer.remove();
+  });
+
+  document.body.appendChild(viewer);
+});
 
     media.style.width = "100%";
     media.style.height = "100%";
