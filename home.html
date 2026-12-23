@@ -2748,7 +2748,12 @@ feed.appendChild(post);
 
   if (!reelsFeed) return;
 
-  onSnapshot(postsQuery, async (snapshot) => {
+  const reelsQuery = query(
+  collection(db, "posts"),
+  orderBy("createdAt", "desc")
+);
+
+onSnapshot(reelsQuery, async (snapshot) => {
     reelsFeed.innerHTML = "";
 
     const reelPosts = snapshot.docs.filter((postDoc) => {
