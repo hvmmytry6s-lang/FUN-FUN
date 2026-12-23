@@ -2773,7 +2773,7 @@ onSnapshot(reelsQuery, async (snapshot) => {
       video.className = "reel-video";
       video.src = data.mediaUrl;
       video.playsInline = true;
-      video.muted = true;
+      video.muted = false;
       video.preload = "metadata";
 
       if (data.mediaUrl.includes("/video/upload/")) {
@@ -2790,13 +2790,57 @@ onSnapshot(reelsQuery, async (snapshot) => {
         video.poster = poster;
       }
 
-      video.addEventListener("click", () => {
-        if (video.paused) {
-          video.play();
-        } else {
-          video.pause();
-        }
-      });
+      const playButton = document.createElement("div");
+playButton.textContent = "▶";
+playButton.style.position = "absolute";
+playButton.style.left = "50%";
+playButton.style.top = "50%";
+playButton.style.transform = "translate(-50%, -50%)";
+playButton.style.fontSize = "65px";
+playButton.style.color = "white";
+playButton.style.background = "rgba(0,0,0,0.35)";
+playButton.style.width = "85px";
+playButton.style.height = "85px";
+playButton.style.borderRadius = "50%";
+playButton.style.display = "flex";
+playButton.style.alignItems = "center";
+playButton.style.justifyContent = "center";
+playButton.style.zIndex = "8";
+playButton.style.cursor = "pointer";
+
+card.appendChild(playButton);
+
+video.addEventListener("click", async () => {
+  if (video.paused) {
+    try {
+      await video.play();
+    } catch (error) {
+      console.log("Video play failed:", error);
+    }
+  } else {
+    video.pause();
+  }
+});
+
+playButton.addEventListener("click", async () => {
+  if (video.paused) {
+    try {
+      await video.play();
+    } catch (error) {
+      console.log("Video play failed:", error);
+    }
+  } else {
+    video.pause();
+  }
+});
+
+video.addEventListener("play", () => {
+  playButton.style.display = "none";
+});
+
+video.addEventListener("pause", () => {
+  playButton.style.display = "flex";
+});
 
       const overlay = document.createElement("div");
       overlay.className = "reel-overlay";
