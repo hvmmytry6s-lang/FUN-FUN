@@ -870,14 +870,20 @@ onAuthStateChanged(auth, async (user) => {
     window.location.href = "index.html";
     return;
   }
-  window.openSettings = function () {
+ window.openSettings = function () {
+  document.getElementById("home").style.display = "none";
+  document.querySelector(".create").style.display = "none";
+  document.querySelector(".feed").style.display = "none";
+  document.getElementById("friends").style.display = "none";
+  document.getElementById("videos").style.display = "none";
   document.getElementById("profile").style.display = "none";
+
   document.getElementById("settings").style.display = "block";
 
   document.getElementById("settings").scrollIntoView({
     behavior: "smooth"
   });
-};
+}; 
   
 window.openGeneralSettings = function () {
   document.getElementById("settings").style.display = "none";
