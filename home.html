@@ -426,7 +426,7 @@ nav a svg{
   <h3 id="profileName" style="font-size:25px; font-weight:700; color:#222; margin:0;">
     FUN FUN User
   </h3>
-  <button type="button" onclick="document.getElementById('newName').scrollIntoView({behavior:'smooth'});" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
+  <button type="button" onclick="window.editProfileName()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
     Edit
   </button>
 </div>
@@ -438,7 +438,7 @@ nav a svg{
   <p id="profileBioDisplay" style="font-size:15px; color:#666; margin:0;">
     No bio available
   </p>
-  <button type="button" onclick="document.getElementById('userBio').scrollIntoView({behavior:'smooth'});" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
+  <button type="button" onclick="window.editProfileBio()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
     Edit
   </button>
 </div>
@@ -480,15 +480,17 @@ nav a svg{
   type="text"
   id="newName"
   placeholder="Enter your name"
+  style="display:none;"
 >
 
 <textarea
   id="userBio"
   placeholder="Write something about yourself..."
   rows="3"
+  style="display:none;"
 ></textarea>
 
-<button onclick="saveProfile()">Save Profile</button>
+<button onclick="saveProfile()" style="display:none;">Save Profile</button>
 
 </section>
 
@@ -1032,7 +1034,34 @@ if (photoFile) {
 
 document.getElementById("followingCount").textContent =
   (profileData.following || []).length;
+      
+window.editProfileName = async function () {
+  const currentName = document.getElementById("profileName").textContent;
+  const newName = prompt("Enter your new name:", currentName);
 
+  if (newName === null || !newName.trim()) return;
+
+  document.getElementById("newName").value = newName.trim();
+  document.getElementById("userBio").value =
+    document.getElementById("profileBioDisplay").textContent === "No bio available"
+      ? ""
+      : document.getElementById("profileBioDisplay").textContent;
+
+  await window.saveProfile();
+};
+
+window.editProfileBio = async function () {
+  const currentBio = document.getElementById("profileBioDisplay").textContent;
+  const bio = prompt("Write your bio:", currentBio === "No bio available" ? "" : currentBio);
+
+  if (bio === null) return;
+
+  document.getElementById("newName").value =
+    document.getElementById("profileName").textContent;
+  document.getElementById("userBio").value = bio;
+
+  await window.saveProfile();
+};
       document.getElementById("profileName").textContent =
         profileData.displayName || user.displayName || "FUN FUN User";
 
