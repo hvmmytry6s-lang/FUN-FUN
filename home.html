@@ -36,6 +36,32 @@ header span{
   color:#444444;
   font-size:13px;
 }
+  header{
+  flex-wrap:wrap;
+}
+
+#homeSearchBox{
+  width:100%;
+  height:44px;
+  margin-top:12px;
+  padding:0 15px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:25px;
+}
+
+#homeSearchBox input{
+  flex:1;
+  min-width:0;
+  border:none;
+  outline:none;
+  background:transparent;
+  font-size:15px;
+}
 .welcome{padding:24px 18px}
 .welcome h2{
   color:#7135A8;
@@ -278,6 +304,18 @@ nav a svg{
 <header>
   <h1>FUN FUN</h1>
   <span>Connect • Share • Enjoy</span>
+  <div id="homeSearchBox">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="m16 16 5 5"/>
+  </svg>
+  <input
+    type="text"
+    id="homeUserSearch"
+    placeholder="Search FUN FUN..."
+    onkeydown="if(event.key==='Enter') window.searchHomeUsers()"
+  >
+</div>
   <div style="margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
 
   <button onclick="logoutUser()">Logout</button>
@@ -1183,7 +1221,89 @@ resultsDiv.appendChild(card);
       resultsDiv.textContent = "Search failed: " + error.message;
     }
   };
+window.searchHomeUsers = async function () {
+  const input = document.getElementById("homeUserSearch");
+  const searchTerm = input.value.trim().toLowerCase();
 
+  if (!searchTerm) return;
+
+  let resultsDiv = document.getElementById("homeSearchResults");
+
+  if (!resultsDiv) {
+    resultsDiv = document.createElement("div");
+    resultsDiv.id = "homeSearchResults";
+    resultsDiv.style.width = "100%";
+    resultsDiv.style.background = "white";
+    resultsDiv.style.borderRadius = "12px";
+    resultsDiv.style.padding = "10px";
+    resultsDiv.style.boxSizing = "border-box";
+
+    document.getElementById("homeSearchBox")
+      .insertAdjacentElement("afterend", resultsDiv);
+  }
+
+  resultsDiv.innerHTML = "Searching...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "users"));
+    resultsDiv.innerHTML = "";
+
+    let foundUsers = 0;
+
+    snapshot.forEach((userDoc) => {
+      if (userDoc.id === user.uid) return;
+
+      const data = userDoc.data();
+
+      const name = (data.displayName || "").toLowerCase();
+      const username = (data.username || data.userName || "").toLowerCase();
+      const userId = userDoc.id.toLowerCase();
+
+      if (
+        !name.includes(searchTerm) &&
+        !username.includes(searchTerm) &&
+        !userId.includes(searchTerm)
+      ) return;
+
+      const card = document.createElement("div");
+      card.className = "post";
+
+      const title = document.createElement("h3");
+      title.textContent = data.displayName || "FUN FUN User";
+
+      const usernameText = document.createElement("p");
+      usernameText.textContent = username
+        ? "@" + username
+        : "Username not available";
+
+      const idText = document.createElement("p");
+      idText.textContent = "User ID: " + userDoc.id;
+
+      const viewButton = document.createElement("button");
+      viewButton.textContent = "View Profile";
+
+      viewButton.onclick = function () {
+        resultsDiv.innerHTML = "";
+        window.openOtherProfile(userDoc.id);
+      };
+
+      card.appendChild(title);
+      card.appendChild(usernameText);
+      card.appendChild(idText);
+      card.appendChild(viewButton);
+
+      resultsDiv.appendChild(card);
+      foundUsers++;
+    });
+
+    if (foundUsers === 0) {
+      resultsDiv.textContent = "No users found!";
+    }
+
+  } catch (error) {
+    resultsDiv.textContent = "Search failed: " + error.message;
+  }
+};
 
 window.filterOtherProfilePosts = async function (type) {
   const postsContainer = document.querySelector(
