@@ -278,7 +278,23 @@ nav a svg{
 <header>
   <h1>FUN FUN</h1>
   <span>Connect • Share • Enjoy</span>
+  <div style="margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+
   <button onclick="logoutUser()">Logout</button>
+
+  <button
+    type="button"
+    onclick="window.openSettings()"
+    style="background:transparent; border:none; padding:4px; width:38px; height:32px; cursor:pointer;"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2878E8" stroke-width="2.8" stroke-linecap="round">
+      <line x1="4" y1="7" x2="20" y2="7"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <line x1="4" y1="17" x2="20" y2="17"/>
+    </svg>
+  </button>
+
+</div>
 </header>
 
 <section class="welcome" id="home">
