@@ -308,18 +308,52 @@ nav a svg{
   scroll-snap-align: start;
 }
 
+#videos {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  box-shadow: none !important;
+  z-index: 900;
+}
+
+#reelsFeed {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  background: #000;
+}
+
+.reel-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background: #000;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
 .reel-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
+  background: #000;
 }
 
 .reel-overlay {
   position: absolute;
   left: 12px;
-  right: 70px;
-  bottom: 24px;
+  right: 75px;
+  bottom: 45px;
   color: white;
   z-index: 2;
 }
@@ -327,11 +361,11 @@ nav a svg{
 .reel-actions {
   position: absolute;
   right: 12px;
-  bottom: 90px;
+  bottom: 110px;
   display: flex;
   flex-direction: column;
   gap: 22px;
-  z-index: 3;
+  z-index: 10;
 }
 
 .reel-actions button {
@@ -340,8 +374,8 @@ nav a svg{
   border: 0;
   font-size: 27px;
   cursor: pointer;
+  box-shadow: none;
 }
-
 </style>
 </head>
 <body>
