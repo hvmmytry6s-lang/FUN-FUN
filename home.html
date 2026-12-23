@@ -411,12 +411,28 @@ nav a svg{
 >
   </div>
 
-  <!-- Name -->
-  <h3 id="profileName">FUN FUN User</h3>
-
+  
+<!-- Name -->
+<h3 id="profileName" style="text-align:center; font-size:25px; font-weight:700; color:#222; margin:10px 0 5px;">
+  FUN FUN User
+</h3>
 
 <!-- User ID -->
-<p id="profileUserId">User ID</p>
+<p id="profileUserId" style="display:none;">User ID</p>
+
+<!-- Bio -->
+<p id="profileBioDisplay" style="text-align:center; font-size:15px; color:#666; margin:5px 0 15px;">
+  No bio available
+</p>
+
+<!-- Follow Button -->
+<div id="sharedProfileFollowArea" style="display:none; text-align:center; margin:12px 0 20px;">
+  <button
+    id="followButton"
+    type="button"
+    style="background:#2878E8; color:white; border:none; border-radius:25px; padding:11px 38px; font-size:16px; font-weight:bold; cursor:pointer; min-width:150px;"
+  >Follow</button>
+</div>
 
 <!-- Follow Statistics -->
 <div class="follow-stats" style="display:flex; flex-direction:row; justify-content:space-around; align-items:center; width:100%; text-align:center; gap:5px; margin:15px 0;">
@@ -443,17 +459,10 @@ nav a svg{
 
 <div id="followList"></div>
 
-<div id="sharedProfileFollowArea" style="display:none; text-align:center; margin:15px 0;">
-  <button id="followButton" type="button">Follow</button>
-</div>
-
 <div id="otherProfilePosts"></div>
 
-<!-- Email -->
-<p id="profileEmail"></p>
-
-<!-- Bio -->
-<p id="profileBioDisplay">No bio available</p>
+<!-- Email Hidden -->
+<p id="profileEmail" style="display:none;"></p>
 
 <!-- Profile Editing -->
 <input
@@ -469,6 +478,7 @@ nav a svg{
 ></textarea>
 
 <button onclick="saveProfile()">Save Profile</button>
+
 </section>
 
 <section id="settings" class="profile" style="display:none; background:white;">
