@@ -286,7 +286,61 @@ nav a svg{
   padding: 8px;
   margin: 0;
 }
+#videos {
+  padding: 0 !important;
+  background: #000;
+}
 
+#reelsFeed {
+  width: 100%;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  background: #000;
+}
+
+.reel-card {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 70px);
+  background: #000;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reel-overlay {
+  position: absolute;
+  left: 12px;
+  right: 70px;
+  bottom: 24px;
+  color: white;
+  z-index: 2;
+}
+
+.reel-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  z-index: 3;
+}
+
+.reel-actions button {
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 27px;
+  cursor: pointer;
+}
 
 </style>
 </head>
@@ -700,8 +754,7 @@ nav a svg{
 
 
   <section id="videos" class="profile">
-  <h2>Videos</h2>
-  <p>Short videos will appear here soon!</p>
+  <div id="reelsFeed"></div>
 </section>
   
 <input
@@ -2690,6 +2743,386 @@ feed.appendChild(post);
       this.disabled = false;
     }
   });
+    (function () {
+  const reelsFeed = document.getElementById("reelsFeed");
+
+  if (!reelsFeed) return;
+
+  onSnapshot(postsQuery, async (snapshot) => {
+    reelsFeed.innerHTML = "";
+
+    const reelPosts = snapshot.docs.filter((postDoc) => {
+      const data = postDoc.data();
+      return data.mediaType === "video" && data.mediaUrl;
+    });
+
+    for (const postDoc of reelPosts) {
+      const postId = postDoc.id;
+      const data = postDoc.data();
+      const currentUser = auth.currentUser;
+
+      const card = document.createElement("div");
+      card.className = "reel-card";
+
+      const video = document.createElement("video");
+      video.className = "reel-video";
+      video.src = data.mediaUrl;
+      video.playsInline = true;
+      video.muted = true;
+      video.preload = "metadata";
+
+      if (data.mediaUrl.includes("/video/upload/")) {
+        let poster = data.mediaUrl.replace(
+          "/video/upload/",
+          "/video/upload/so_0,f_jpg/"
+        );
+
+        poster = poster.replace(
+          /\.(mp4|mov|webm|m4v)(\?.*)?$/i,
+          ".jpg$2"
+        );
+
+        video.poster = poster;
+      }
+
+      video.addEventListener("click", () => {
+        if (video.paused) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+
+      const overlay = document.createElement("div");
+      overlay.className = "reel-overlay";
+
+      const ownerName = document.createElement("div");
+      ownerName.style.fontWeight = "bold";
+      ownerName.style.marginBottom = "8px";
+      ownerName.textContent = data.displayName || "FUN FUN User";
+
+      const caption = document.createElement("div");
+      caption.textContent = data.text || "";
+
+      overlay.appendChild(ownerName);
+      overlay.appendChild(caption);
+
+      const actions = document.createElement("div");
+      actions.className = "reel-actions";
+
+      const likeButton = document.createElement("button");
+      likeButton.textContent = "♡";
+
+      const likeCount = document.createElement("span");
+      likeCount.style.color = "white";
+      likeCount.style.textAlign = "center";
+
+      const commentButton = document.createElement("button");
+      commentButton.textContent = "▢";
+
+      const shareButton = document.createElement("button");
+      shareButton.textContent = "↗";
+
+      const menuButton = document.createElement("button");
+      menuButton.textContent = "⋯";
+
+      const menuBox = document.createElement("div");
+      menuBox.style.display = "none";
+      menuBox.style.position = "absolute";
+      menuBox.style.right = "55px";
+      menuBox.style.bottom = "0";
+      menuBox.style.background = "white";
+      menuBox.style.color = "#222";
+      menuBox.style.padding = "10px";
+      menuBox.style.borderRadius = "10px";
+      menuBox.style.minWidth = "120px";
+      menuBox.style.zIndex = "10";
+
+      const addMenuItem = (label, action, color) => {
+        const item = document.createElement("button");
+        item.textContent = label;
+        item.style.display = "block";
+        item.style.width = "100%";
+        item.style.padding = "9px";
+        item.style.border = "0";
+        item.style.background = "white";
+        item.style.color = color || "#222";
+        item.style.textAlign = "left";
+        item.style.fontSize = "14px";
+
+        item.addEventListener("click", action);
+        menuBox.appendChild(item);
+      };
+
+      menuButton.addEventListener("click", () => {
+        menuBox.style.display =
+          menuBox.style.display === "none" ? "block" : "none";
+      });
+
+      if (currentUser && currentUser.uid === data.uid) {
+        addMenuItem("Edit", async () => {
+          const newText = prompt("Edit your Reel caption:", data.text || "");
+
+          if (newText === null) return;
+
+          await setDoc(
+            doc(db, "posts", postId),
+            { text: newText },
+            { merge: true }
+          );
+
+          caption.textContent = newText;
+          menuBox.style.display = "none";
+        });
+
+        addMenuItem("Delete", async () => {
+          if (!confirm("Delete this Reel?")) return;
+
+          await deleteDoc(doc(db, "posts", postId));
+          card.remove();
+        }, "red");
+      } else {
+        addMenuItem("Report", async () => {
+          if (!currentUser) {
+            alert("Please sign in first.");
+            return;
+          }
+
+          await addDoc(collection(db, "reports"), {
+            postId: postId,
+            reportedUserId: data.uid,
+            reportedBy: currentUser.uid,
+            createdAt: serverTimestamp()
+          });
+
+          alert("Report submitted.");
+          menuBox.style.display = "none";
+        });
+      }
+
+      addMenuItem("Copy", async () => {
+        const copyText = data.mediaUrl;
+
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(copyText);
+          alert("Reel link copied.");
+        } else {
+          prompt("Copy this Reel link:", copyText);
+        }
+
+        menuBox.style.display = "none";
+      });
+
+      likeButton.addEventListener("click", async () => {
+        if (!currentUser) {
+          alert("Please sign in first.");
+          return;
+        }
+
+        const likeRef = doc(
+          db,
+          "posts",
+          postId,
+          "likes",
+          currentUser.uid
+        );
+
+        const likeSnap = await getDoc(likeRef);
+
+        if (likeSnap.exists()) {
+          await deleteDoc(likeRef);
+          likeButton.style.color = "white";
+          likeButton.textContent = "♡";
+        } else {
+          await setDoc(likeRef, {
+            uid: currentUser.uid,
+            createdAt: serverTimestamp()
+          });
+
+          likeButton.style.color = "#8b5cf6";
+          likeButton.textContent = "♥";
+        }
+
+        const likesSnap = await getDocs(
+          collection(db, "posts", postId, "likes")
+        );
+
+        likeCount.textContent = likesSnap.size;
+      });
+
+      const commentsBox = document.createElement("div");
+      commentsBox.style.display = "none";
+      commentsBox.style.position = "absolute";
+      commentsBox.style.left = "10px";
+      commentsBox.style.right = "75px";
+      commentsBox.style.bottom = "100px";
+      commentsBox.style.maxHeight = "40%";
+      commentsBox.style.overflowY = "auto";
+      commentsBox.style.background = "white";
+      commentsBox.style.color = "#222";
+      commentsBox.style.padding = "12px";
+      commentsBox.style.borderRadius = "12px";
+      commentsBox.style.zIndex = "5";
+
+      const commentList = document.createElement("div");
+      const commentInput = document.createElement("input");
+      commentInput.placeholder = "Write a comment...";
+      commentInput.style.width = "70%";
+      commentInput.style.padding = "8px";
+
+      const sendComment = document.createElement("button");
+      sendComment.textContent = "Send";
+      sendComment.style.padding = "8px";
+
+      const loadReelComments = async () => {
+        commentList.innerHTML = "";
+
+        const commentsSnap = await getDocs(
+          query(
+            collection(db, "posts", postId, "comments"),
+            orderBy("createdAt", "asc")
+          )
+        );
+
+        commentsSnap.forEach((commentDoc) => {
+          const commentData = commentDoc.data();
+          const line = document.createElement("p");
+          line.textContent =
+            (commentData.displayName || "User") +
+            ": " +
+            (commentData.text || "");
+
+          commentList.appendChild(line);
+        });
+      };
+
+      commentButton.addEventListener("click", async () => {
+        commentsBox.style.display =
+          commentsBox.style.display === "none" ? "block" : "none";
+
+        if (commentsBox.style.display === "block") {
+          await loadReelComments();
+        }
+      });
+
+      sendComment.addEventListener("click", async () => {
+        if (!currentUser) {
+          alert("Please sign in first.");
+          return;
+        }
+
+        const commentText = commentInput.value.trim();
+        if (!commentText) return;
+
+        await addDoc(
+          collection(db, "posts", postId, "comments"),
+          {
+            uid: currentUser.uid,
+            displayName: currentUser.displayName || "FUN FUN User",
+            text: commentText,
+            createdAt: serverTimestamp()
+          }
+        );
+
+        commentInput.value = "";
+        await loadReelComments();
+      });
+
+      commentsBox.appendChild(commentList);
+      commentsBox.appendChild(commentInput);
+      commentsBox.appendChild(sendComment);
+
+      shareButton.addEventListener("click", async () => {
+        try {
+          if (navigator.share) {
+            await navigator.share({
+              title: "FUN FUN Reel",
+              text: data.text || "Watch this Reel",
+              url: data.mediaUrl
+            });
+          } else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(data.mediaUrl);
+            alert("Reel link copied.");
+          }
+        } catch (error) {
+          console.log("Share cancelled.");
+        }
+      });
+
+      actions.appendChild(likeButton);
+      actions.appendChild(likeCount);
+      actions.appendChild(commentButton);
+      actions.appendChild(shareButton);
+      actions.appendChild(menuButton);
+      actions.appendChild(menuBox);
+
+      card.appendChild(video);
+      card.appendChild(overlay);
+      card.appendChild(actions);
+      card.appendChild(commentsBox);
+
+      reelsFeed.appendChild(card);
+
+      if (currentUser) {
+        const ownLike = await getDoc(
+          doc(db, "posts", postId, "likes", currentUser.uid)
+        );
+
+        if (ownLike.exists()) {
+          likeButton.style.color = "#8b5cf6";
+          likeButton.textContent = "♥";
+        }
+      }
+
+      const allLikes = await getDocs(
+        collection(db, "posts", postId, "likes")
+      );
+
+      likeCount.textContent = allLikes.size;
+
+      if (currentUser && currentUser.uid !== data.uid) {
+        const followButton = document.createElement("button");
+        followButton.textContent = "Follow";
+        followButton.style.marginTop = "8px";
+        followButton.style.background = "#8b5cf6";
+        followButton.style.color = "white";
+        followButton.style.border = "0";
+        followButton.style.padding = "6px 14px";
+        followButton.style.borderRadius = "18px";
+
+        followButton.addEventListener("click", () => {
+          if (typeof window.followUser === "function") {
+            window.followUser(data.uid, followButton);
+          }
+        });
+
+        overlay.appendChild(followButton);
+      }
+
+      try {
+        const userSnap = await getDoc(doc(db, "users", data.uid));
+
+        if (userSnap.exists()) {
+          const userData = userSnap.data();
+
+          if (userData.photoURL || userData.profilePhotoURL) {
+            const avatar = document.createElement("img");
+            avatar.src = userData.photoURL || userData.profilePhotoURL;
+            avatar.style.width = "38px";
+            avatar.style.height = "38px";
+            avatar.style.borderRadius = "50%";
+            avatar.style.objectFit = "cover";
+            avatar.style.marginRight = "8px";
+
+            overlay.insertBefore(avatar, ownerName);
+          }
+        }
+      } catch (error) {
+        console.log("Reel profile photo loading failed:", error);
+      }
+    }
+  });
+})();
 </script>
 </body>
 </html>
