@@ -711,7 +711,7 @@ nav a svg{
     <span>Inbox</span>
   </a>
 
-  <a href="#profile">
+  <a href="#profile" onclick="window.openMyProfile(); return false;">
     <span class="nav-icon">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="8" r="4"/>
@@ -1416,7 +1416,14 @@ if (followButton) {
   }
 };
 
+window.openMyProfile = function () {
+  if (!user) {
+    alert("Please sign in first.");
+    return;
+  }
 
+  window.openOtherProfile(user.uid);
+};
 
 window.closeOtherProfile = function () {
   document.getElementById("otherProfile").style.display = "none";
