@@ -346,12 +346,18 @@ nav a svg{
   <div style="margin-bottom:25px;">
 
   <div id="coverPhotoBox"
-    onclick="document.getElementById('coverPhotoInput').click()"
-    style="width:100%; height:140px; background:#e8ddf5; border-radius:12px; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+  onclick="document.getElementById('coverPhotoInput').click()"
+  style="width:100%; height:140px; background:#e8ddf5; border-radius:12px; display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative;">
 
-    <span style="color:#7139a8; font-weight:bold;">Cover Photo</span>
+  <span style="color:#7139a8; font-weight:bold;">Cover Photo</span>
 
-  </div>
+  <button
+    type="button"
+    onclick="event.stopPropagation(); window.openSettings();"
+    style="position:absolute; top:8px; right:10px; background:white; border:none; border-radius:50%; width:38px; height:38px; color:#000; font-size:27px; font-weight:bold; cursor:pointer;"
+  >⋮</button>
+
+</div>
 
   <input
     type="file"
@@ -372,13 +378,7 @@ nav a svg{
 
   <h2 id="sharedProfileTitle">My Profile</h2>
 
-  <button
-    type="button"
-    onclick="window.openSettings()"
-    style="position:absolute; top:0; right:0; background:none; border:none; padding:0; color:#000; font-size:38px; font-weight:bold; line-height:1; cursor:pointer;"
-  >
-    ☰
-  </button>
+  
 
 </div>
 
@@ -422,11 +422,11 @@ nav a svg{
   >Follow</button>
 </div>
 <!-- Username -->
-<div style="display:flex; align-items:center; justify-content:center; gap:10px; margin:10px 0 5px;">
-  <h3 id="profileName" style="font-size:25px; font-weight:700; color:#222; margin:0;">
-    FUN FUN User
+<div style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:10px; margin:10px 0 5px; padding:8px 5px; border-bottom:2px solid #2878E8;">
+  <h3 id="profileName" style="font-size:20px; font-weight:700; color:#222; margin:0; text-align:left;">
+    Username
   </h3>
-  <button type="button" id="editNameButton" onclick="window.editProfileName()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
+  <button type="button" id="editNameButton" onclick="window.editProfileName()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 16px; font-size:12px; font-weight:bold; flex-shrink:0;">
     Edit
   </button>
 </div>
@@ -434,11 +434,11 @@ nav a svg{
 <p id="profileUserId" style="display:none;">User ID</p>
 
 <!-- Bio -->
-<div style="display:flex; align-items:center; justify-content:center; gap:10px; margin:5px 0 15px;">
-  <p id="profileBioDisplay" style="font-size:15px; color:#666; margin:0;">
-    No bio available
+<div style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:10px; margin:5px 0 15px; padding:8px 5px; border-bottom:2px solid #2878E8;">
+  <p id="profileBioDisplay" style="font-size:15px; color:#666; margin:0; text-align:left; flex:1;">
+    Bio
   </p>
-  <button type="button" id="editBioButton" onclick="window.editProfileBio()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
+  <button type="button" id="editBioButton" onclick="window.editProfileBio()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 16px; font-size:12px; font-weight:bold; flex-shrink:0;">
     Edit
   </button>
 </div>
@@ -1008,7 +1008,7 @@ if (photoFile) {
   document.getElementById("coverPhotoBox").querySelector("span").style.display = "none";
 }
       document.getElementById("profileBioDisplay").textContent =
-    bio || "No bio available";
+    bio || "Bio";
       alert("Profile saved successfully!");
 
     } catch (error) {
@@ -1395,12 +1395,10 @@ if (editBioButton) {
     const profilePhoto = document.getElementById("profilePhoto");
     const profileBio = document.getElementById("profileBioDisplay");
 
-    profileName.textContent =
-      profileData.displayName || "FUN FUN User";
+    profileName.textContent = profileData.displayName || "Username";
 
     profileUserId.textContent = userId;
-    profileBio.textContent =
-      profileData.bio || "No bio available";
+   profileBio.textContent = profileData.bio || "Bio";
 
     const photoUrl =
       profileData.photoURL ||
