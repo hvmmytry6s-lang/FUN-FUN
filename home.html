@@ -426,7 +426,7 @@ nav a svg{
   <h3 id="profileName" style="font-size:25px; font-weight:700; color:#222; margin:0;">
     FUN FUN User
   </h3>
-  <button type="button" onclick="window.editProfileName()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
+  <button type="button" id="editNameButton" onclick="window.editProfileName()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
     Edit
   </button>
 </div>
@@ -438,7 +438,7 @@ nav a svg{
   <p id="profileBioDisplay" style="font-size:15px; color:#666; margin:0;">
     No bio available
   </p>
-  <button type="button" onclick="window.editProfileBio()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
+  <button type="button" id="editBioButton" onclick="window.editProfileBio()" style="background:#2878E8; color:white; border:none; border-radius:15px; padding:6px 13px; font-size:12px; font-weight:bold;">
     Edit
   </button>
 </div>
@@ -1379,6 +1379,16 @@ if (profileTitle) {
 
     const profileSection = document.getElementById("profile");
     const isViewingOtherProfile = !isOwnProfile;
+    const editNameButton = document.getElementById("editNameButton");
+const editBioButton = document.getElementById("editBioButton");
+
+if (editNameButton) {
+  editNameButton.style.display = isOwnProfile ? "block" : "none";
+}
+
+if (editBioButton) {
+  editBioButton.style.display = isOwnProfile ? "block" : "none";
+}
     const coverBox = document.getElementById("coverPhotoBox");
     const profileName = document.getElementById("profileName");
     const profileUserId = document.getElementById("profileUserId");
