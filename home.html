@@ -444,12 +444,6 @@ nav a svg{
 <div id="followList"></div>
   <div id="sharedProfileFollowArea" style="display:none; text-align:center; margin:15px 0;">
   <button id="followButton" type="button">Follow</button>
-</div>
-  <div id="sharedProfileTabs" style="display:flex; justify-content:space-around; margin:20px 0; border-bottom:1px solid #ddd;">
-  <button type="button" onclick="window.filterOtherProfilePosts('all')">Posts</button>
-  <button type="button" onclick="window.filterOtherProfilePosts('image')">Photos</button>
-  <button type="button" onclick="window.filterOtherProfilePosts('video')">Videos</button>
-</div>
 
 <div id="otherProfilePosts"></div>
 
@@ -622,11 +616,7 @@ nav a svg{
 
   </div>
 
-  <div class="profile-tabs">
-    <button type="button" onclick="window.filterOtherProfilePosts('all')">Posts</button>
-    <button type="button" onclick="window.filterOtherProfilePosts('image')">Photos</button>
-    <button type="button" onclick="window.filterOtherProfilePosts('video')">Videos</button>
-  </div>
+  
 
   <div id="otherProfilePosts"></div>
 
@@ -1134,17 +1124,22 @@ resultsDiv.appendChild(card);
   };
 
 
-window.filterOtherProfilePosts = function (type) {
-  const postsContainer =
-    document.getElementById("otherProfilePosts");
+window.filterOtherProfilePosts = async function (type) {
+  const postsContainer = document.querySelector(
+    "#profile #otherProfilePosts"
+  );
+
+  if (!postsContainer) return;
 
   const userPosts = window.otherProfilePostsData || [];
 
   postsContainer.innerHTML = "";
+  postsContainer.style.display = "grid";
+  postsContainer.style.gridTemplateColumns =
+    "repeat(3, minmax(0, 1fr))";
+  postsContainer.style.gap = "3px";
 
   const filteredPosts = userPosts.filter((post) => {
-    if (type === "all") return true;
-
     if (type === "image") {
       return post.mediaType === "image" ||
         (post.imageUrl && post.mediaType !== "video");
@@ -1158,58 +1153,118 @@ window.filterOtherProfilePosts = function (type) {
   });
 
   if (filteredPosts.length === 0) {
+    postsContainer.style.display = "block";
     postsContainer.textContent = "No posts found.";
     return;
   }
 
-  filteredPosts.forEach((post) => {
-    const postCard = document.createElement("div");
-    postCard.className = "post";
-
-    if (post.text) {
-      const postText = document.createElement("p");
-      postText.textContent = post.text;
-      postCard.appendChild(postText);
-    }
-
-    const postDate = document.createElement("p");
-    let dateValue = "Date unavailable";
-
-    if (post.createdAt && post.createdAt.toDate) {
-      dateValue = post.createdAt.toDate().toLocaleString();
-    }
-
-    postDate.textContent = dateValue;
-    postDate.style.fontSize = "12px";
-    postDate.style.color = "#888";
-    postDate.style.marginTop = "8px";
-    postCard.appendChild(postDate);
-
+  for (const post of filteredPosts) {
     const mediaUrl = post.mediaUrl || post.imageUrl || "";
+    if (!mediaUrl) continue;
 
-    if (mediaUrl && post.mediaType === "video") {
-      const video = document.createElement("video");
-      video.src = mediaUrl;
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.style.width = "100%";
-      video.style.maxHeight = "450px";
-      postCard.appendChild(video);
+    let likesCount = 0;
 
-    } else if (mediaUrl) {
-      const image = document.createElement("img");
-      image.src = mediaUrl;
-      image.alt = "Post image";
-      image.style.width = "100%";
-      image.style.maxHeight = "450px";
-      image.style.objectFit = "contain";
-      image.style.borderRadius = "10px";
-      postCard.appendChild(image);
+    if (post.postId) {
+      const likesSnapshot = await getDocs(
+        collection(db, "posts", post.postId, "likes")
+      );
+      likesCount = likesSnapshot.size;
     }
 
+    const postCard = document.createElement("div");
+    postCard.style.position = "relative";
+    postCard.style.width = "100%";
+    postCard.style.aspectRatio = "1 / 1";
+    postCard.style.overflow = "hidden";
+    postCard.style.background = "#eee";
+    postCard.style.borderRadius = "3px";
+
+    let media;
+
+    if (post.mediaType === "video") {
+      media = document.createElement("video");
+      media.src = mediaUrl;
+      media.controls = true;
+      media.playsInline = true;
+      media.preload = "metadata";
+      media.muted = true;
+
+      const viewsLabel = document.createElement("span");
+      viewsLabel.textContent =
+        "▶ " + Number(post.views || post.viewCount || 0);
+
+      viewsLabel.style.position = "absolute";
+      viewsLabel.style.bottom = "5px";
+      viewsLabel.style.right = "5px";
+      viewsLabel.style.color = "white";
+      viewsLabel.style.background = "rgba(0,0,0,0.65)";
+      viewsLabel.style.padding = "3px 6px";
+      viewsLabel.style.borderRadius = "10px";
+      viewsLabel.style.fontSize = "11px";
+
+      let countedView = false;
+
+      media.addEventListener("play", async function () {
+        if (countedView || !post.postId) return;
+
+        countedView = true;
+
+        try {
+          const updatedViews = await runTransaction(
+            db,
+            async (transaction) => {
+              const postRef = doc(db, "posts", post.postId);
+              const postSnap = await transaction.get(postRef);
+
+              const currentViews = postSnap.exists()
+                ? Number(postSnap.data().views || 0)
+                : 0;
+
+              transaction.update(postRef, {
+                views: currentViews + 1
+              });
+
+              return currentViews + 1;
+            }
+          );
+
+          viewsLabel.textContent = "▶ " + updatedViews;
+
+        } catch (error) {
+          countedView = false;
+          console.error("View count update failed:", error);
+        }
+      });
+
+      postCard.appendChild(viewsLabel);
+
+    } else {
+      media = document.createElement("img");
+      media.src = mediaUrl;
+      media.alt = "Post image";
+    }
+
+    media.style.width = "100%";
+    media.style.height = "100%";
+    media.style.objectFit = "cover";
+    media.style.display = "block";
+
+    postCard.appendChild(media);
+
+    const likesLabel = document.createElement("span");
+    likesLabel.textContent = "♥ " + likesCount;
+    likesLabel.style.position = "absolute";
+    likesLabel.style.bottom = "5px";
+    likesLabel.style.left = "5px";
+    likesLabel.style.color = "white";
+    likesLabel.style.background = "rgba(0,0,0,0.65)";
+    likesLabel.style.padding = "3px 6px";
+    likesLabel.style.borderRadius = "10px";
+    likesLabel.style.fontSize = "11px";
+
+    postCard.appendChild(likesLabel);
     postsContainer.appendChild(postCard);
-  });
+  }
 };
 
 
