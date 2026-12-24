@@ -3216,53 +3216,44 @@ likeButton.style.fontSize = "36px";
         menuBox.style.display = "none";
       });
 
-      likeButton.addEventListener("click", async () => {
-        if (!currentUser) {
-          alert("Please sign in first.");
-          return;
-        }
+     
+likeButton.addEventListener("click", async () => {
+  if (!currentUser) {
+    alert("Please sign in first.");
+    return;
+  }
 
-        const likeRef = doc(
-          db,
-          "posts",
-          postId,
-          "likes",
-          currentUser.uid
-        );
+  const likeRef = doc(
+    db,
+    "posts",
+    postId,
+    "likes",
+    currentUser.uid
+  );
 
-        const likeSnap = await getDoc(likeRef);
+  const likeSnap = await getDoc(likeRef);
 
-        if (likeSnap.exists()) {
-  await deleteDoc(likeRef);
+  if (likeSnap.exists()) {
+    await deleteDoc(likeRef);
+    likeButton.classList.remove("liked");
+    likeButton.textContent = "♡";
+  } else {
+    await setDoc(likeRef, {
+      uid: currentUser.uid,
+      createdAt: serverTimestamp()
+    });
 
-  likeButton.classList.remove("liked");
-  likeButton.textContent = "♡";
+    likeButton.classList.add("liked");
+    likeButton.textContent = "♥";
+  }
 
-} else {
-  await setDoc(likeRef, {
-    uid: currentUser.uid,
-    createdAt: serverTimestamp()
-  });
+  const likesSnap = await getDocs(
+    collection(db, "posts", postId, "likes")
+  );
 
-  likeButton.classList.add("liked");
-  likeButton.textContent = "♥";
-}
-        } else {
-          await setDoc(likeRef, {
-            uid: currentUser.uid,
-            createdAt: serverTimestamp()
-          });
+  likeCount.textContent = likesSnap.size;
+});
 
-          likeButton.style.color = "#8b5cf6";
-          likeButton.textContent = "♥";
-        }
-
-        const likesSnap = await getDocs(
-          collection(db, "posts", postId, "likes")
-        );
-
-        likeCount.textContent = likesSnap.size;
-      });
 
       const commentsBox = document.createElement("div");
       commentsBox.style.display = "none";
