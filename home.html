@@ -696,30 +696,32 @@ style="text-align:left; background:none; border:none; padding:18px 5px; font-siz
 
 </section>
   
+
 <section id="generalSettings" class="profile" style="display:none; background:white;">
 
-  <h2 style="font-size:28px; color:black; font-weight:bold;">
+  <h2 data-i18n="general" style="font-size:28px; color:black; font-weight:bold;">
     General
   </h2>
 
   <button type="button" onclick="window.closeGeneralSettings()"
     style="background:none; border:none; color:black; font-size:17px; font-weight:bold; margin-bottom:20px;">
-    ← Back to Settings
+    <span data-i18n="backToSettings">← Back to Settings</span>
   </button>
 
   <div style="display:flex; flex-direction:column;">
 
-  <button type="button" onclick="window.openLanguageSettings()" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
-  Language
-</button>
+    <button type="button" onclick="window.openLanguageSettings()" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
+      <span data-i18n="language">Language</span>
+    </button>
 
     <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
-      Appearance
+      <span data-i18n="appearance">Appearance</span>
     </button>
 
   </div>
 
 </section>
+
   <section id="languageSettings" class="profile" style="display:none; background:white;">
 
   <h2 style="font-size:28px; color:black; font-weight:bold;">
@@ -958,6 +960,9 @@ const translations = {
     settings: "Settings",
     logout: "Logout",
     language: "Language",
+    general: "General",
+backToSettings: "Back to Settings",
+appearance: "Appearance",
     back: "Back",
     save: "Save",
     cancel: "Cancel",
@@ -981,6 +986,9 @@ const translations = {
     settings: "সেটিংস",
     logout: "লগআউট",
     language: "ভাষা",
+    general: "সাধারণ",
+backToSettings: "সেটিংসে ফিরে যান",
+appearance: "চেহারা",
     back: "ফিরে যান",
     save: "সংরক্ষণ",
     cancel: "বাতিল",
@@ -1004,6 +1012,9 @@ const translations = {
     settings: "Tetapan",
     logout: "Log Keluar",
     language: "Bahasa",
+    general: "Umum",
+backToSettings: "Kembali ke Tetapan",
+appearance: "Penampilan",
     back: "Kembali",
     save: "Simpan",
     cancel: "Batal",
