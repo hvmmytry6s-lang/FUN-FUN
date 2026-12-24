@@ -2527,7 +2527,121 @@ post.appendChild(moreMenu);
 // Post Description - Show First
 post.appendChild(paragraph);
 
+
 // Photo / Video Display
+
+let mediaViewer = document.getElementById("postMediaViewer");
+
+if (!mediaViewer) {
+  mediaViewer = document.createElement("div");
+  mediaViewer.id = "postMediaViewer";
+
+  mediaViewer.style.position = "fixed";
+  mediaViewer.style.inset = "0";
+  mediaViewer.style.width = "100%";
+  mediaViewer.style.height = "100%";
+  mediaViewer.style.background = "#000000";
+  mediaViewer.style.zIndex = "999999";
+  mediaViewer.style.display = "none";
+  mediaViewer.style.flexDirection = "column";
+  mediaViewer.style.alignItems = "center";
+  mediaViewer.style.justifyContent = "center";
+
+  const backButton = document.createElement("button");
+  backButton.textContent = "← Back";
+  backButton.style.position = "absolute";
+  backButton.style.top = "15px";
+  backButton.style.left = "15px";
+  backButton.style.zIndex = "10";
+  backButton.style.background = "#ffffff";
+  backButton.style.color = "#000000";
+  backButton.style.border = "none";
+  backButton.style.borderRadius = "8px";
+  backButton.style.padding = "11px 18px";
+  backButton.style.fontSize = "16px";
+  backButton.style.fontWeight = "bold";
+  backButton.style.cursor = "pointer";
+
+  const viewerContent = document.createElement("div");
+  viewerContent.id = "postMediaViewerContent";
+  viewerContent.style.width = "100%";
+  viewerContent.style.height = "100%";
+  viewerContent.style.display = "flex";
+  viewerContent.style.alignItems = "center";
+  viewerContent.style.justifyContent = "center";
+
+  backButton.addEventListener("click", () => {
+    const currentVideo = viewerContent.querySelector("video");
+
+    if (currentVideo) {
+      currentVideo.pause();
+      currentVideo.removeAttribute("src");
+      currentVideo.load();
+    }
+
+    viewerContent.innerHTML = "";
+    mediaViewer.style.display = "none";
+    document.body.style.overflow = "";
+  });
+
+  mediaViewer.appendChild(backButton);
+  mediaViewer.appendChild(viewerContent);
+  document.body.appendChild(mediaViewer);
+}
+
+function openPostMedia(mediaUrl, mediaType) {
+  const viewerContent = document.getElementById(
+    "postMediaViewerContent"
+  );
+
+  viewerContent.innerHTML = "";
+
+  if (mediaType === "video") {
+    const fullVideo = document.createElement("video");
+
+    fullVideo.src = mediaUrl;
+    fullVideo.controls = true;
+    fullVideo.autoplay = true;
+    fullVideo.playsInline = true;
+    fullVideo.muted = false;
+    fullVideo.volume = 1;
+    fullVideo.preload = "auto";
+
+    fullVideo.style.width = "100%";
+    fullVideo.style.height = "100%";
+    fullVideo.style.objectFit = "contain";
+    fullVideo.style.background = "#000000";
+
+    viewerContent.appendChild(fullVideo);
+
+    mediaViewer.style.display = "flex";
+    document.body.style.overflow = "hidden";
+
+    const playPromise = fullVideo.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        fullVideo.controls = true;
+      });
+    }
+
+  } else {
+    const fullImage = document.createElement("img");
+
+    fullImage.src = mediaUrl;
+    fullImage.alt = "Full screen photo";
+
+    fullImage.style.width = "100%";
+    fullImage.style.height = "100%";
+    fullImage.style.objectFit = "contain";
+
+    viewerContent.appendChild(fullImage);
+
+    mediaViewer.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+}
+
 if (data.mediaType === "video" && data.mediaUrl) {
 
   const postVideo = document.createElement("video");
@@ -2538,7 +2652,6 @@ if (data.mediaType === "video" && data.mediaUrl) {
   postVideo.preload = "metadata";
   postVideo.muted = true;
 
-  // Cloudinary video থেকে প্রথম ফ্রেমের thumbnail তৈরি
   let thumbnailUrl = data.mediaUrl;
 
   if (thumbnailUrl.includes("/video/upload/")) {
@@ -2562,13 +2675,24 @@ if (data.mediaType === "video" && data.mediaUrl) {
   postVideo.style.marginBottom = "12px";
   postVideo.style.backgroundColor = "#000";
 
+  postVideo.style.cursor = "pointer";
+
+  postVideo.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    openPostMedia(data.mediaUrl, "video");
+  });
+
   post.appendChild(postVideo);
 
 } else if (data.imageUrl || data.mediaUrl) {
 
   const postImage = document.createElement("img");
 
-  postImage.src = data.imageUrl || data.mediaUrl;
+  const imageUrl = data.imageUrl || data.mediaUrl;
+
+  postImage.src = imageUrl;
   postImage.alt = "FUN FUN Post Image";
 
   postImage.style.width = "100%";
@@ -2576,6 +2700,13 @@ if (data.mediaType === "video" && data.mediaUrl) {
   postImage.style.objectFit = "contain";
   postImage.style.borderRadius = "10px";
   postImage.style.marginBottom = "12px";
+  postImage.style.cursor = "pointer";
+
+  postImage.addEventListener("click", function (event) {
+    event.stopPropagation();
+
+    openPostMedia(imageUrl, "image");
+  });
 
   post.appendChild(postImage);
 
@@ -2588,6 +2719,7 @@ if (data.mediaType === "video" && data.mediaUrl) {
 
   post.appendChild(mediaPlaceholder);
 }
+
  
 // Comment System
 const commentSection = document.createElement("div");
