@@ -656,45 +656,49 @@ nav a svg{
 
 </section>
 
+
 <section id="settings" class="profile" style="display:none; background:white;">
 
   <h2 data-i18n="settings" style="font-size:28px; color:black; font-weight:bold; margin-bottom:20px;">
     Settings
-</h2>
+  </h2>
 
   <button type="button" onclick="window.closeSettings()"
     style="background:none; border:none; color:black; font-size:17px; font-weight:bold; margin-bottom:20px;">
-    ← Back to Profile
+    <span data-i18n="backToProfile">← Back to Profile</span>
   </button>
 
   <div style="display:flex; flex-direction:column;">
 
-<button type="button" onclick="window.openGeneralSettings()" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
-  General
-</button>
+    <button type="button" onclick="window.openGeneralSettings()" data-i18n="general" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
+      General
+    </button>
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Account Settings</button>
+    <button type="button" data-i18n="accountSettings" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Account Settings</button>
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Privacy</button>
+    <button type="button" data-i18n="privacy" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Privacy</button>
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Password & Security</button>
+    <button type="button" data-i18n="passwordSecurity" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Password & Security</button>
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Notifications</button>
+    <button type="button" data-i18n="notifications" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Notifications</button>
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Information</button>
+    <button type="button" data-i18n="information" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Information</button>
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Help Center</button>
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
-  Support Center
-</button>
-    <button type="button" onclick="window.logoutUser()"
-style="text-align:left; background:none; border:none; padding:18px 5px; font-size:20px; font-weight:bold; color:#2563eb; width:100%;">
-  Logout
-</button>
+    <button type="button" data-i18n="helpCenter" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Help Center</button>
+
+    <button type="button" data-i18n="supportCenter" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
+      Support Center
+    </button>
+
+    <button type="button" onclick="window.logoutUser()" data-i18n="logout"
+      style="text-align:left; background:none; border:none; padding:18px 5px; font-size:20px; font-weight:bold; color:#2563eb; width:100%;">
+      Logout
+    </button>
 
   </div>
 
 </section>
+
   
 
 <section id="generalSettings" class="profile" style="display:none; background:white;">
@@ -962,6 +966,13 @@ const translations = {
     language: "Language",
     general: "General",
 backToSettings: "Back to Settings",
+    backToProfile: "Back to Profile",
+accountSettings: "Account Settings",
+privacy: "Privacy",
+passwordSecurity: "Password & Security",
+information: "Information",
+helpCenter: "Help Center",
+supportCenter: "Support Center",
 appearance: "Appearance",
     back: "Back",
     save: "Save",
@@ -988,6 +999,13 @@ appearance: "Appearance",
     language: "ভাষা",
     general: "সাধারণ",
 backToSettings: "সেটিংসে ফিরে যান",
+    backToProfile: "প্রোফাইলে ফিরে যান",
+accountSettings: "অ্যাকাউন্ট সেটিংস",
+privacy: "গোপনীয়তা",
+passwordSecurity: "পাসওয়ার্ড ও নিরাপত্তা",
+information: "তথ্য",
+helpCenter: "সহায়তা কেন্দ্র",
+supportCenter: "সাপোর্ট সেন্টার",
 appearance: "চেহারা",
     back: "ফিরে যান",
     save: "সংরক্ষণ",
@@ -1014,6 +1032,13 @@ appearance: "চেহারা",
     language: "Bahasa",
     general: "Umum",
 backToSettings: "Kembali ke Tetapan",
+    backToProfile: "Kembali ke Profil",
+accountSettings: "Tetapan Akaun",
+privacy: "Privasi",
+passwordSecurity: "Kata Laluan & Keselamatan",
+information: "Maklumat",
+helpCenter: "Pusat Bantuan",
+supportCenter: "Pusat Sokongan",
 appearance: "Penampilan",
     back: "Kembali",
     save: "Simpan",
