@@ -358,23 +358,28 @@ nav a svg{
   z-index: 2;
 }
 
-.reel-actions {
-  position: absolute;
-  right: 12px;
-  bottom: 110px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  z-index: 10;
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: transparent;
 }
 
 .reel-actions button {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: white;
-  background: transparent;
-  border: 0;
-  font-size: 27px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  font-size: 30px;
   cursor: pointer;
-  box-shadow: none;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  backdrop-filter: blur(8px);
 }
 </style>
 </head>
@@ -3086,6 +3091,8 @@ backButton.addEventListener("click", (event) => {
 
       const likeButton = document.createElement("button");
       likeButton.textContent = "♡";
+likeButton.style.color = "#ffffff";
+likeButton.style.fontSize = "36px";
 
       const likeCount = document.createElement("span");
       likeCount.style.color = "white";
@@ -3093,6 +3100,7 @@ backButton.addEventListener("click", (event) => {
 
       const commentButton = document.createElement("button");
       commentButton.textContent = "▢";
+      commentButton.style.fontSize = "36px";
 
       const shareButton = document.createElement("button");
       shareButton.textContent = "↗";
