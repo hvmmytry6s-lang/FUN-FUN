@@ -397,10 +397,11 @@ nav a svg{
 }
 
 .reel-actions button.liked {
-  color: white;
-  background: #ff1744;
-  border: 1px solid #ff1744;
-  box-shadow: 0 3px 14px rgba(255,23,68,0.45);
+  color: #ff1744;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  transform: scale(1.12);
 }
 </style>
 </head>
@@ -3375,9 +3376,9 @@ likeButton.addEventListener("click", async () => {
         );
 
         if (ownLike.exists()) {
-          likeButton.style.color = "#8b5cf6";
-          likeButton.textContent = "♥";
-        }
+  likeButton.classList.add("liked");
+  likeButton.textContent = "♥";
+}
       }
 
       const allLikes = await getDocs(
