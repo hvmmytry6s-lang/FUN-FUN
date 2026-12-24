@@ -1151,6 +1151,23 @@ window.closeGeneralSettings = function () {
     behavior: "smooth"
   });
 };
+  window.openLanguageSettings = function () {
+  document.getElementById("generalSettings").style.display = "none";
+  document.getElementById("languageSettings").style.display = "block";
+
+  document.getElementById("languageSettings").scrollIntoView({
+    behavior: "smooth"
+  });
+};
+
+window.closeLanguageSettings = function () {
+  document.getElementById("languageSettings").style.display = "none";
+  document.getElementById("generalSettings").style.display = "block";
+
+  document.getElementById("generalSettings").scrollIntoView({
+    behavior: "smooth"
+  });
+}; 
   
 window.selectLanguage = async function (language) {
   try {
