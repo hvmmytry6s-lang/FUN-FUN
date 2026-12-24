@@ -386,12 +386,21 @@ nav a svg{
   justify-content: center;
   color: white;
   background: rgba(255,255,255,0.16);
-  border: 1px solid rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.35);
   border-radius: 50%;
   font-size: 30px;
   cursor: pointer;
   box-shadow: 0 3px 12px rgba(0,0,0,0.25);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+
+.reel-actions button.liked {
+  color: white;
+  background: #ff1744;
+  border: 1px solid #ff1744;
+  box-shadow: 0 3px 14px rgba(255,23,68,0.45);
 }
 </style>
 </head>
@@ -3224,9 +3233,20 @@ likeButton.style.fontSize = "36px";
         const likeSnap = await getDoc(likeRef);
 
         if (likeSnap.exists()) {
-          await deleteDoc(likeRef);
-          likeButton.style.color = "white";
-          likeButton.textContent = "♡";
+  await deleteDoc(likeRef);
+
+  likeButton.classList.remove("liked");
+  likeButton.textContent = "♡";
+
+} else {
+  await setDoc(likeRef, {
+    uid: currentUser.uid,
+    createdAt: serverTimestamp()
+  });
+
+  likeButton.classList.add("liked");
+  likeButton.textContent = "♥";
+}
         } else {
           await setDoc(likeRef, {
             uid: currentUser.uid,
