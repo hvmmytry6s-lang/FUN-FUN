@@ -416,7 +416,7 @@ nav a svg{
        style="max-width:90%; max-height:85%;
        object-fit:contain; border-radius:10px;">
 </div>
-<header>
+<header style="position:relative;">
   <h1>FUN FUN</h1>
   <span>Connect • Share • Enjoy</span>
   <div id="homeSearchBox">
@@ -430,10 +430,7 @@ nav a svg{
     placeholder="Search FUN FUN..."
     onkeydown="if(event.key==='Enter') window.searchHomeUsers()"
   >
-</div>
-  <div style="margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
-
-  <button onclick="logoutUser()">Logout</button>
+<div style="position:absolute; top:0; right:0; z-index:1000;">
 
   <button
     type="button"
@@ -687,6 +684,13 @@ nav a svg{
     <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Information</button>
 
     <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">Help Center</button>
+    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:20px; font-weight:bold; color:black;">
+  Support Center
+</button>
+    <button type="button" onclick="window.logoutUser()"
+style="text-align:left; background:none; border:none; padding:18px 5px; font-size:20px; font-weight:bold; color:#2563eb; width:100%;">
+  Logout
+</button>
 
   </div>
 
@@ -901,7 +905,7 @@ nav a svg{
 </nav>
 
   
-  <script type="module">
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
   getAuth,
