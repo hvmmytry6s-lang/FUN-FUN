@@ -947,6 +947,96 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+  
+const translations = {
+  en: {
+    home: "Home",
+    friends: "Friends",
+    reels: "Reels",
+    inbox: "Inbox",
+    profile: "Profile",
+    settings: "Settings",
+    logout: "Logout",
+    language: "Language",
+    back: "Back",
+    save: "Save",
+    cancel: "Cancel",
+    edit: "Edit",
+    delete: "Delete",
+    follow: "Follow",
+    unfollow: "Unfollow",
+    like: "Like",
+    comment: "Comment",
+    share: "Share",
+    search: "Search",
+    notifications: "Notifications"
+  },
+
+  bn: {
+    home: "হোম",
+    friends: "বন্ধু",
+    reels: "রিলস",
+    inbox: "ইনবক্স",
+    profile: "প্রোফাইল",
+    settings: "সেটিংস",
+    logout: "লগআউট",
+    language: "ভাষা",
+    back: "ফিরে যান",
+    save: "সংরক্ষণ",
+    cancel: "বাতিল",
+    edit: "সম্পাদনা",
+    delete: "মুছুন",
+    follow: "ফলো করুন",
+    unfollow: "আনফলো",
+    like: "লাইক",
+    comment: "মন্তব্য",
+    share: "শেয়ার",
+    search: "খুঁজুন",
+    notifications: "নোটিফিকেশন"
+  },
+
+  ms: {
+    home: "Laman Utama",
+    friends: "Rakan",
+    reels: "Reels",
+    inbox: "Peti Masuk",
+    profile: "Profil",
+    settings: "Tetapan",
+    logout: "Log Keluar",
+    language: "Bahasa",
+    back: "Kembali",
+    save: "Simpan",
+    cancel: "Batal",
+    edit: "Edit",
+    delete: "Padam",
+    follow: "Ikut",
+    unfollow: "Berhenti Ikut",
+    like: "Suka",
+    comment: "Komen",
+    share: "Kongsi",
+    search: "Cari",
+    notifications: "Pemberitahuan"
+  }
+};
+
+function applyLanguage(language) {
+  const selectedLanguage = translations[language]
+    ? language
+    : "en";
+
+  localStorage.setItem("funfunLanguage", selectedLanguage);
+
+  document.documentElement.lang = selectedLanguage;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+
+    if (translations[selectedLanguage][key]) {
+      element.textContent = translations[selectedLanguage][key];
+    }
+  });
+}
+
     window.logoutUser = async function () {
   try {
     await signOut(auth);
@@ -1013,6 +1103,22 @@ onAuthStateChanged(auth, async (user) => {
     window.location.href = "index.html";
     return;
   }
+  
+  try {
+    const languageRef = doc(db, "users", user.uid);
+    const languageSnap = await getDoc(languageRef);
+
+    const savedLanguage = languageSnap.exists()
+      ? languageSnap.data().language
+      : localStorage.getItem("funfunLanguage") || "en";
+
+    applyLanguage(savedLanguage || "en");
+
+  } catch (error) {
+    console.error("Language loading failed:", error);
+    applyLanguage(localStorage.getItem("funfunLanguage") || "en");
+  }
+
  window.openSettings = function () {
   document.getElementById("home").style.display = "none";
   document.querySelector(".create").style.display = "none";
@@ -1045,13 +1151,14 @@ window.closeGeneralSettings = function () {
     behavior: "smooth"
   });
 };
-  window.selectLanguage = async function (language) {
+  
+window.selectLanguage = async function (language) {
   try {
+    applyLanguage(language);
+
     await setDoc(doc(db, "users", user.uid), {
       language: language
     }, { merge: true });
-
-    localStorage.setItem("funfunLanguage", language);
 
     alert(
       language === "bn" ? "ভাষা সফলভাবে সংরক্ষণ হয়েছে!" :
@@ -1065,23 +1172,6 @@ window.closeGeneralSettings = function () {
   }
 };
 
-  window.openLanguageSettings = function () {
-  document.getElementById("generalSettings").style.display = "none";
-  document.getElementById("languageSettings").style.display = "block";
-
-  document.getElementById("languageSettings").scrollIntoView({
-    behavior: "smooth"
-  });
-};
-
-window.closeLanguageSettings = function () {
-  document.getElementById("languageSettings").style.display = "none";
-  document.getElementById("generalSettings").style.display = "block";
-
-  document.getElementById("generalSettings").scrollIntoView({
-    behavior: "smooth"
-  });
-};
 window.closeSettings = function () {
   document.getElementById("settings").style.display = "none";
   document.getElementById("profile").style.display = "block";
