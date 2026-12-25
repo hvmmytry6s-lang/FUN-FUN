@@ -715,9 +715,11 @@ nav a svg{
 
   <div style="display:flex; flex-direction:column;">
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:18px; font-weight:bold; color:black;">
-      Email
-    </button>
+    
+<button type="button" onclick="window.openEmailSettings()" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:18px; font-weight:bold; color:black;">
+  Email
+</button>
+
 
     <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:18px; font-weight:bold; color:black;">
       Display Name
@@ -743,6 +745,51 @@ nav a svg{
 
 </section>
 
+
+<section id="emailSettings" class="profile" style="display:none; background:white;">
+
+  <h2 style="font-size:28px; color:black; font-weight:bold;">
+    Email Settings
+  </h2>
+
+  <button type="button" onclick="window.closeEmailSettings()"
+    style="background:none; border:none; color:black; font-size:17px; font-weight:bold; margin-bottom:20px;">
+    ← Back to Account Settings
+  </button>
+
+  <div style="padding:10px 5px;">
+
+    <label style="display:block; color:black; font-weight:bold; margin-bottom:8px;">
+      Current Email
+    </label>
+
+    <input id="currentAccountEmail" type="email" readonly
+      style="width:100%; box-sizing:border-box; padding:13px; border:1px solid #ccc; border-radius:8px; margin-bottom:20px; font-size:16px;">
+
+    <label style="display:block; color:black; font-weight:bold; margin-bottom:8px;">
+      New Email
+    </label>
+
+    <input id="newAccountEmail" type="email" placeholder="Enter new email"
+      style="width:100%; box-sizing:border-box; padding:13px; border:1px solid #ccc; border-radius:8px; margin-bottom:20px; font-size:16px;">
+
+    <label style="display:block; color:black; font-weight:bold; margin-bottom:8px;">
+      Current Password
+    </label>
+
+    <input id="emailChangePassword" type="password" placeholder="Enter current password"
+      style="width:100%; box-sizing:border-box; padding:13px; border:1px solid #ccc; border-radius:8px; margin-bottom:20px; font-size:16px;">
+
+    <button type="button" onclick="window.updateAccountEmail()"
+      style="width:100%; padding:14px; background:#7135A8; color:white; border:0; border-radius:8px; font-size:17px; font-weight:bold;">
+      Update Email
+    </button>
+
+    <p id="emailUpdateMessage" style="margin-top:15px; color:#333;"></p>
+
+  </div>
+
+</section>
 
 <section id="generalSettings" class="profile" style="display:none; background:white;">
 
@@ -960,9 +1007,11 @@ import {
   getAuth,
   onAuthStateChanged,
   signOut,
-  updateProfile
+  updateProfile,
+  verifyBeforeUpdateEmail,
+  EmailAuthProvider,
+  reauthenticateWithCredential
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
 import {
   getFirestore,
   collection,
@@ -1248,6 +1297,29 @@ window.closeAccountSettings = function () {
     behavior: "smooth"
   });
 };
+  window.openEmailSettings = function () {
+  document.getElementById("accountSettings").style.display = "none";
+  document.getElementById("emailSettings").style.display = "block";
+
+  const user = auth.currentUser;
+
+  if (user) {
+    document.getElementById("currentAccountEmail").value = user.email || "";
+  }
+
+  document.getElementById("emailSettings").scrollIntoView({
+    behavior: "smooth"
+  });
+};
+
+window.closeEmailSettings = function () {
+  document.getElementById("emailSettings").style.display = "none";
+  document.getElementById("accountSettings").style.display = "block";
+
+  document.getElementById("accountSettings").scrollIntoView({
+    behavior: "smooth"
+  });
+};
 
   window.openLanguageSettings = function () {
   document.getElementById("generalSettings").style.display = "none";
@@ -1284,6 +1356,54 @@ window.selectLanguage = async function (language) {
   } catch (error) {
     console.error("Language save failed:", error);
     alert("Language could not be saved.");
+  }
+};
+  window.updateAccountEmail = async function () {
+  const user = auth.currentUser;
+  const newEmail = document.getElementById("newAccountEmail").value.trim();
+  const password = document.getElementById("emailChangePassword").value;
+  const message = document.getElementById("emailUpdateMessage");
+
+  message.style.color = "#333";
+
+  if (!user) {
+    message.textContent = "Please log in again.";
+    return;
+  }
+
+  if (!newEmail || !password) {
+    message.textContent = "Please enter your new email and current password.";
+    return;
+  }
+
+  try {
+    const credential = EmailAuthProvider.credential(user.email, password);
+
+    await reauthenticateWithCredential(user, credential);
+
+    await verifyBeforeUpdateEmail(user, newEmail);
+
+    message.style.color = "green";
+    message.textContent = "Verification email sent. Open your new email inbox and click the verification link to complete the change.";
+
+    document.getElementById("newAccountEmail").value = "";
+    document.getElementById("emailChangePassword").value = "";
+
+  } catch (error) {
+    console.error("Email update failed:", error);
+
+    message.style.color = "red";
+
+    if (error.code === "auth/wrong-password" ||
+        error.code === "auth/invalid-credential") {
+      message.textContent = "Your current password is incorrect.";
+    } else if (error.code === "auth/email-already-in-use") {
+      message.textContent = "This email is already being used by another account.";
+    } else if (error.code === "auth/invalid-email") {
+      message.textContent = "Please enter a valid email address.";
+    } else {
+      message.textContent = error.message;
+    }
   }
 };
 
