@@ -721,9 +721,9 @@ nav a svg{
 </button>
 
 
-    <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:18px; font-weight:bold; color:black;">
-      Display Name
-    </button>
+    <button type="button" onclick="window.openDisplayNameSettings()" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:18px; font-weight:bold; color:black;">
+  Display Name
+</button>
 
     <button type="button" style="text-align:left; background:white; border:none; border-bottom:1px solid #ddd; padding:18px 5px; font-size:18px; font-weight:bold; color:black;">
       Username
@@ -786,6 +786,43 @@ nav a svg{
     </button>
 
     <p id="emailUpdateMessage" style="margin-top:15px; color:#333;"></p>
+
+  </div>
+
+</section>
+  <section id="displayNameSettings" class="profile" style="display:none; background:white;">
+
+  <h2 style="font-size:28px; color:black; font-weight:bold;">
+    Display Name Settings
+  </h2>
+
+  <button type="button" onclick="window.closeDisplayNameSettings()"
+    style="background:none; border:none; color:black; font-size:17px; font-weight:bold; margin-bottom:20px;">
+    ← Back to Account Settings
+  </button>
+
+  <div style="padding:10px 5px;">
+
+    <label style="display:block; color:black; font-weight:bold; margin-bottom:8px;">
+      Current Display Name
+    </label>
+
+    <input id="currentDisplayName" type="text" readonly
+      style="width:100%; box-sizing:border-box; padding:13px; border:1px solid #ccc; border-radius:8px; margin-bottom:20px; font-size:16px;">
+
+    <label style="display:block; color:black; font-weight:bold; margin-bottom:8px;">
+      New Display Name
+    </label>
+
+    <input id="newDisplayName" type="text" placeholder="Enter new display name"
+      style="width:100%; box-sizing:border-box; padding:13px; border:1px solid #ccc; border-radius:8px; margin-bottom:20px; font-size:16px;">
+
+    <button type="button" onclick="window.updateAccountDisplayName()"
+      style="width:100%; padding:14px; background:#7135A8; color:white; border:0; border-radius:8px; font-size:17px; font-weight:bold;">
+      Update Display Name
+    </button>
+
+    <p id="displayNameUpdateMessage" style="margin-top:15px; color:#333;"></p>
 
   </div>
 
@@ -1320,6 +1357,30 @@ window.closeEmailSettings = function () {
     behavior: "smooth"
   });
 };
+  window.openDisplayNameSettings = function () {
+  document.getElementById("accountSettings").style.display = "none";
+  document.getElementById("displayNameSettings").style.display = "block";
+
+  const user = auth.currentUser;
+
+  if (user) {
+    document.getElementById("currentDisplayName").value =
+      user.displayName || "";
+  }
+
+  document.getElementById("displayNameSettings").scrollIntoView({
+    behavior: "smooth"
+  });
+};
+
+window.closeDisplayNameSettings = function () {
+  document.getElementById("displayNameSettings").style.display = "none";
+  document.getElementById("accountSettings").style.display = "block";
+
+  document.getElementById("accountSettings").scrollIntoView({
+    behavior: "smooth"
+  });
+};
 
   window.openLanguageSettings = function () {
   document.getElementById("generalSettings").style.display = "none";
@@ -1404,6 +1465,46 @@ window.selectLanguage = async function (language) {
     } else {
       message.textContent = error.message;
     }
+  }
+};
+  window.updateAccountDisplayName = async function () {
+  const user = auth.currentUser;
+  const newName = document.getElementById("newDisplayName").value.trim();
+  const message = document.getElementById("displayNameUpdateMessage");
+
+  if (!user) {
+    message.style.color = "red";
+    message.textContent = "Please log in again.";
+    return;
+  }
+
+  if (!newName) {
+    message.style.color = "red";
+    message.textContent = "Please enter a display name.";
+    return;
+  }
+
+  try {
+    await updateProfile(user, {
+      displayName: newName
+    });
+
+    await setDoc(doc(db, "users", user.uid), {
+      displayName: newName
+    }, { merge: true });
+
+    document.getElementById("currentDisplayName").value = newName;
+    document.getElementById("profileName").textContent = newName;
+    document.getElementById("newDisplayName").value = "";
+
+    message.style.color = "green";
+    message.textContent = "Display Name updated successfully!";
+
+  } catch (error) {
+    console.error("Display Name update failed:", error);
+
+    message.style.color = "red";
+    message.textContent = error.message;
   }
 };
 
