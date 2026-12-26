@@ -1297,8 +1297,9 @@ document.querySelectorAll("nav a").forEach(link => {
     event.preventDefault();
 
     const page = this.getAttribute("href").replace("#", "");
+
     document.querySelectorAll("nav a").forEach(link => link.classList.remove("active"));
-this.classList.add("active");
+    this.classList.add("active");
 
     if (page === "inbox") {
       alert("Inbox page will be added next.");
@@ -1306,6 +1307,12 @@ this.classList.add("active");
     }
 
     showMainPage(page);
+
+    if (page === "home") {
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+      }, 100);
+    }
   });
 });
   
