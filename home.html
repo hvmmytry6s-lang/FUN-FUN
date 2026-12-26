@@ -3647,9 +3647,66 @@ function exitReelFullScreen() {
   video.pause();
 }
 
+card.addEventListener("funfun-enter-reel", () => {
+  enterReelFullScreen();
+});
+
+let reelTouchStartY = 0;
+let ignoreNextReelClick = false;
+
+video.addEventListener("touchstart", (event) => {
+  if (!isImmersive) return;
+
+  reelTouchStartY = event.touches[0].clientY;
+}, { passive: true });
+
+video.addEventListener("touchend", (event) => {
+  if (!isImmersive) return;
+
+  const touchEndY = event.changedTouches[0].clientY;
+  const difference = reelTouchStartY - touchEndY;
+
+  if (Math.abs(difference) < 60) return;
+
+  event.preventDefault();
+
+  const targetCard = difference > 0
+    ? card.nextElementSibling
+    : card.previousElementSibling;
+
+  if (!targetCard || !targetCard.classList.contains("reel-card")) {
+    return;
+  }
+
+  ignoreNextReelClick = true;
+
+  setTimeout(() => {
+    ignoreNextReelClick = false;
+  }, 700);
+
+  exitReelFullScreen();
+
+  targetCard.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  setTimeout(() => {
+    targetCard.dispatchEvent(
+      new Event("funfun-enter-reel")
+    );
+  }, 350);
+
+}, { passive: false });
+
 let reelTapTimer = null;
 
 video.addEventListener("click", () => {
+  if (ignoreNextReelClick) {
+    ignoreNextReelClick = false;
+    return;
+  }
+
   if (!isImmersive) {
     enterReelFullScreen();
     return;
