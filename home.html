@@ -25,16 +25,23 @@ header{
 }
 
 header h1{
-  background:linear-gradient(90deg,#ff304f,#a855f7,#258bff,#c0c0c0);
+  background-image:
+    linear-gradient(90deg,#ff304f,#a855f7,#258bff,#c0c0c0),
+    linear-gradient(110deg,transparent 35%,rgba(255,255,255,0.85) 50%,transparent 65%);
+  background-size:100% 100%,250% 100%;
+  background-position:0 0,-150% 0;
+  background-repeat:no-repeat;
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
   letter-spacing:2px;
   font-weight:900;
+  animation:funFunWave 3s linear infinite;
 }
-header span{
-  color:#444444;
-  font-size:13px;
+@keyframes funFunWave{
+  to{
+    background-position:0 0,150% 0;
+  }
 }
   header{
   flex-wrap:wrap;
