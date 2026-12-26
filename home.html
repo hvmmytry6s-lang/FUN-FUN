@@ -2715,7 +2715,7 @@ async function updateLikeUI() {
 
   window.speechSynthesis.cancel();
 
-  const message = new SpeechSynthesisUtterance("Like Done!");
+  const message = new SpeechSynthesisUtterance("Thank You!");
 
   message.lang = "en-US";
   message.rate = 0.88;
@@ -2733,6 +2733,69 @@ async function updateLikeUI() {
 
   window.speechSynthesis.speak(message);
 }
+      function showRoseLikeEffect() {
+  const style = document.createElement("style");
+
+  style.textContent = `
+    @keyframes rosePop {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.3) rotate(0deg);
+      }
+      30% {
+        opacity: 1;
+        transform: translate(var(--x), var(--y)) scale(1.2) rotate(20deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--x), calc(var(--y) - 35px)) scale(0.7) rotate(50deg);
+      }
+    }
+    .rose-like-effect {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99999;
+    }
+    .rose-like-effect span {
+      position: absolute;
+      font-size: 30px;
+      animation: rosePop 1s ease-out forwards;
+    }
+  `;
+
+  if (!document.getElementById("roseLikeStyle")) {
+    style.id = "roseLikeStyle";
+    document.head.appendChild(style);
+  }
+
+  const effect = document.createElement("div");
+  effect.className = "rose-like-effect";
+
+  const rect = likeButton.getBoundingClientRect();
+
+  const positions = [
+    [-65, -45], [-30, -85], [0, -100],
+    [35, -80], [70, -40], [-45, 15], [45, 15]
+  ];
+
+  positions.forEach(([x, y]) => {
+    const rose = document.createElement("span");
+    rose.textContent = "🌹";
+    rose.style.left = (rect.left + rect.width / 2) + "px";
+    rose.style.top = (rect.top + rect.height / 2) + "px";
+    rose.style.setProperty("--x", x + "px");
+    rose.style.setProperty("--y", y + "px");
+    effect.appendChild(rose);
+  });
+
+  document.body.appendChild(effect);
+
+  setTimeout(() => effect.remove(), 1100);
+}
 
 likeButton.addEventListener("click", async () => {
   const user = auth.currentUser;
@@ -2745,6 +2808,7 @@ likeButton.addEventListener("click", async () => {
   likeButton.disabled = true;
   if (likeButton.textContent.includes("Like") && !likeButton.textContent.includes("Unlike")) {
   playGalaxyLikeSound();
+    showRoseLikeEffect();
 }
 
   try {
