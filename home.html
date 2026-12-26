@@ -2743,6 +2743,9 @@ likeButton.addEventListener("click", async () => {
   }
 
   likeButton.disabled = true;
+  if (likeButton.textContent.includes("Like") && !likeButton.textContent.includes("Unlike")) {
+  playGalaxyLikeSound();
+}
 
   try {
     const myLikeRef = doc(
@@ -2762,7 +2765,7 @@ likeButton.addEventListener("click", async () => {
         uid: user.uid,
         createdAt: serverTimestamp()
       });
-       playGalaxyLikeSound();
+       
     }
     await updateLikeUI();
 
