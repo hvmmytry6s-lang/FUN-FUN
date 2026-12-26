@@ -3606,9 +3606,9 @@ function enterReelFullScreen() {
   video.style.maxHeight = "100%";
   video.style.objectFit = "contain";
 
-  overlay.style.display = "none";
-  actions.style.display = "none";
-  commentsBox.style.display = "none";
+  overlay.style.display = "block";
+actions.style.display = "flex";
+commentsBox.style.display = "none";
 
   backButton.style.display = "block";
   document.body.style.overflow = "hidden";
@@ -3647,26 +3647,36 @@ function exitReelFullScreen() {
   video.pause();
 }
 
-video.addEventListener("click", async () => {
+let reelTapTimer = null;
+
+video.addEventListener("click", () => {
   if (!isImmersive) {
     enterReelFullScreen();
     return;
   }
 
-  if (video.paused) {
-    try {
-      await video.play();
-    } catch (error) {
-      console.log("Video play failed:", error);
+  clearTimeout(reelTapTimer);
+
+  reelTapTimer = setTimeout(() => {
+    if (video.paused) {
+      video.play().catch(error => {
+        console.log("Video play failed:", error);
+      });
+    } else {
+      video.pause();
     }
-  } else {
-    video.pause();
-  }
+  }, 280);
 });
 
-backButton.addEventListener("click", (event) => {
+video.addEventListener("dblclick", (event) => {
+  event.preventDefault();
   event.stopPropagation();
-  exitReelFullScreen();
+
+  clearTimeout(reelTapTimer);
+
+  if (isImmersive && currentUser) {
+    likeButton.click();
+  }
 });
 
 
