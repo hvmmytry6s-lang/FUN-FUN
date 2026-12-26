@@ -1226,6 +1226,8 @@ function applyLanguage(language) {
 const feed = document.querySelector(".feed");
 
 function showMainPage(page) {
+    document.querySelector("nav").style.background =
+    page === "videos" ? "transparent" : "#ffffff";
   document.querySelector("#home").style.display = "none";
   document.querySelector(".create").style.display = "none";
   document.querySelector(".feed").style.display = "none";
