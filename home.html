@@ -1259,11 +1259,17 @@ const feed = document.querySelector(".feed");
 }
 function showMainPage(page) {
 
-    if (page !== "videos") {
-    if (window.exitActiveReel) {
-      window.exitActiveReel();
-    }
+  if (page !== "videos") {
     document.body.style.overflow = "auto";
+    document.documentElement.style.overflow = "auto";
+
+    if (window.exitActiveReel) {
+      try {
+        window.exitActiveReel();
+      } catch (error) {
+        console.log(error);
+      }
+    }
   }
 
   document.querySelector("nav").style.background =
@@ -1284,12 +1290,11 @@ function showMainPage(page) {
   }
 
   if (page === "profile") {
-  document.querySelector("#profile").style.display = "block";
-
-  if (user && user.uid) {
-    window.openOtherProfile(user.uid);
+    document.querySelector("#profile").style.display = "block";
+    if (user && user.uid) {
+      window.openOtherProfile(user.uid);
+    }
   }
-}
 
   if (page === "friends") {
     document.querySelector("#friends").style.display = "block";
