@@ -3989,7 +3989,16 @@ likeButton.addEventListener("click", async () => {
           }
         });
 
-        overlay.appendChild(followButton);
+        followButton.style.position = "absolute";
+followButton.style.top = "0";
+followButton.style.right = "64px";
+followButton.style.width = "52px";
+followButton.style.height = "52px";
+followButton.style.padding = "0";
+followButton.style.margin = "0";
+followButton.style.fontSize = "12px";
+
+actions.appendChild(followButton);
       }
 
       try {
