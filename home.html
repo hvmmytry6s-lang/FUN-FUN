@@ -2338,21 +2338,27 @@ window.followUser = async function (userId, buttonElement) {
     return;
   }
 
-  document.querySelectorAll(".reel-follow-button").forEach((reelButton) => {
-    reelButton.remove();
-  });
-
   if (button) {
     button.textContent = "✓";
-    button.style.fontSize = "14px";
+    button.style.fontSize = "20px";
+    button.style.fontWeight = "bold";
     button.style.background = "#2196F3";
-
-    setTimeout(() => {
-      button.remove();
-    }, 1200);
+    button.style.color = "#ffffff";
+    button.style.border = "2px solid white";
+    button.disabled = true;
   }
 
-    } else {
+  document.querySelectorAll(".reel-follow-button").forEach((reelButton) => {
+    if (reelButton !== button) {
+      reelButton.remove();
+    }
+  });
+
+  setTimeout(() => {
+    if (button) button.remove();
+  }, 1200);
+
+     } else {
       const updatedSnap = await getDoc(currentUserRef);
       const updatedFollowing = updatedSnap.data().following || [];
 
@@ -2372,8 +2378,6 @@ window.followUser = async function (userId, buttonElement) {
     }
   }
 };
-
- 
 
 window.showFollowList = async function (type) {
   const listBox = document.getElementById("followList");
