@@ -2281,6 +2281,9 @@ window.closeOtherProfile = function () {
   
 window.followUser = async function (userId, buttonElement) {
   const button = buttonElement || document.getElementById("followButton");
+  const isReelButton = !!(
+    button && button.classList.contains("reel-follow-button")
+  );
 
   try {
     if (!user || userId === user.uid) {
@@ -2292,7 +2295,7 @@ window.followUser = async function (userId, buttonElement) {
     const currentUserRef = doc(db, "users", user.uid);
     const otherUserRef = doc(db, "users", userId);
 
-    await runTransaction(db, async (transaction) => {
+    const didFollow = await runTransaction(db, async (transaction) => {
       const currentUserSnap = await transaction.get(currentUserRef);
       const otherUserSnap = await transaction.get(otherUserRef);
 
@@ -2303,6 +2306,10 @@ window.followUser = async function (userId, buttonElement) {
       const following = currentUserSnap.data().following || [];
 
       if (following.includes(userId)) {
+        if (isReelButton) {
+          return false;
+        }
+
         transaction.update(currentUserRef, {
           following: arrayRemove(userId)
         });
@@ -2310,30 +2317,53 @@ window.followUser = async function (userId, buttonElement) {
         transaction.update(otherUserRef, {
           followers: arrayRemove(user.uid)
         });
-      } else {
-        transaction.update(currentUserRef, {
-          following: arrayUnion(userId)
-        });
 
-        transaction.update(otherUserRef, {
-          followers: arrayUnion(user.uid)
-        });
+        return false;
       }
+
+      transaction.update(currentUserRef, {
+        following: arrayUnion(userId)
+      });
+
+      transaction.update(otherUserRef, {
+        followers: arrayUnion(user.uid)
+      });
+
+      return true;
     });
 
-    const updatedSnap = await getDoc(currentUserRef);
-    const updatedFollowing = updatedSnap.data().following || [];
+    if (isReelButton) {
+      if (!didFollow) {
+        if (button) button.remove();
+        return;
+      }
 
-    if (button) {
-      button.textContent = updatedFollowing.includes(userId)
-        ? "Unfollow"
-        : "Follow";
+      if (button) {
+        button.textContent = "✓";
+        button.style.fontSize = "14px";
+        button.style.background = "#2196F3";
+
+        setTimeout(() => {
+          button.remove();
+        }, 1200);
+      }
+
+    } else {
+      const updatedSnap = await getDoc(currentUserRef);
+      const updatedFollowing = updatedSnap.data().following || [];
+
+      if (button) {
+        button.textContent = updatedFollowing.includes(userId)
+          ? "Unfollow"
+          : "Follow";
+      }
     }
 
   } catch (error) {
     alert("Follow failed: " + error.message);
+
   } finally {
-    if (button) {
+    if (button && !isReelButton) {
       button.disabled = false;
     }
   }
@@ -4048,6 +4078,7 @@ likeButton.addEventListener("click", async () => {
       
 if (currentUser && currentUser.uid !== data.uid) {
   const followButton = document.createElement("button");
+  followButton.classList.add("reel-follow-button");
   followButton.textContent = "+";
   followButton.style.width = "30px";
   followButton.style.height = "30px";
