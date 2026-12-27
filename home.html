@@ -4045,13 +4045,14 @@ likeButton.addEventListener("click", async () => {
 
       likeCount.textContent = allLikes.size;
 
-      if (currentUser && currentUser.uid !== data.uid) {
+      
+if (currentUser && currentUser.uid !== data.uid) {
   const followButton = document.createElement("button");
   followButton.textContent = "+";
   followButton.style.width = "30px";
   followButton.style.height = "30px";
   followButton.style.padding = "0";
-  followButton.style.margin = "0";
+  followButton.style.margin = "-8px 0 0 0";
   followButton.style.borderRadius = "50%";
   followButton.style.background = "#2196F3";
   followButton.style.color = "#ffffff";
@@ -4061,9 +4062,7 @@ likeButton.addEventListener("click", async () => {
   followButton.style.display = "flex";
   followButton.style.alignItems = "center";
   followButton.style.justifyContent = "center";
-  followButton.style.position = "absolute";
-  followButton.style.right = "25px";
-  followButton.style.top = "58px";
+  followButton.style.position = "relative";
   followButton.style.zIndex = "100";
 
   followButton.addEventListener("click", () => {
@@ -4072,8 +4071,9 @@ likeButton.addEventListener("click", async () => {
     }
   });
 
-  card.appendChild(followButton);
+  actions.insertBefore(followButton, commentButton);
 }
+
 
       try {
         const userSnap = await getDoc(doc(db, "users", data.uid));
