@@ -2333,20 +2333,24 @@ window.followUser = async function (userId, buttonElement) {
     });
 
     if (isReelButton) {
-      if (!didFollow) {
-        if (button) button.remove();
-        return;
-      }
+  if (!didFollow) {
+    if (button) button.remove();
+    return;
+  }
 
-      if (button) {
-        button.textContent = "✓";
-        button.style.fontSize = "14px";
-        button.style.background = "#2196F3";
+  document.querySelectorAll(".reel-follow-button").forEach((reelButton) => {
+    reelButton.remove();
+  });
 
-        setTimeout(() => {
-          button.remove();
-        }, 1200);
-      }
+  if (button) {
+    button.textContent = "✓";
+    button.style.fontSize = "14px";
+    button.style.background = "#2196F3";
+
+    setTimeout(() => {
+      button.remove();
+    }, 1200);
+  }
 
     } else {
       const updatedSnap = await getDoc(currentUserRef);
@@ -4076,34 +4080,42 @@ likeButton.addEventListener("click", async () => {
       likeCount.textContent = allLikes.size;
 
       
+
 if (currentUser && currentUser.uid !== data.uid) {
-  const followButton = document.createElement("button");
-  followButton.classList.add("reel-follow-button");
-  followButton.textContent = "+";
-  followButton.style.width = "30px";
-  followButton.style.height = "30px";
-  followButton.style.padding = "0";
-  followButton.style.margin = "-8px 0 0 0";
-  followButton.style.borderRadius = "50%";
-  followButton.style.background = "#2196F3";
-  followButton.style.color = "#ffffff";
-  followButton.style.border = "2px solid white";
-  followButton.style.fontSize = "24px";
-  followButton.style.fontWeight = "bold";
-  followButton.style.display = "flex";
-  followButton.style.alignItems = "center";
-  followButton.style.justifyContent = "center";
-  followButton.style.position = "relative";
-  followButton.style.zIndex = "100";
+  const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+  const userData = userDoc.exists() ? userDoc.data() : {};
+  const following = userData.following || [];
 
-  followButton.addEventListener("click", () => {
-    if (typeof window.followUser === "function") {
-      window.followUser(data.uid, followButton);
-    }
-  });
+  if (!following.includes(data.uid)) {
+    const followButton = document.createElement("button");
+    followButton.classList.add("reel-follow-button");
+    followButton.textContent = "+";
+    followButton.style.width = "30px";
+    followButton.style.height = "30px";
+    followButton.style.padding = "0";
+    followButton.style.margin = "-8px 0 0 0";
+    followButton.style.borderRadius = "50%";
+    followButton.style.background = "#2196F3";
+    followButton.style.color = "#ffffff";
+    followButton.style.border = "2px solid white";
+    followButton.style.fontSize = "24px";
+    followButton.style.fontWeight = "bold";
+    followButton.style.display = "flex";
+    followButton.style.alignItems = "center";
+    followButton.style.justifyContent = "center";
+    followButton.style.position = "relative";
+    followButton.style.zIndex = "100";
 
-  actions.insertBefore(followButton, likeButton);
+    followButton.addEventListener("click", () => {
+      if (typeof window.followUser === "function") {
+        window.followUser(data.uid, followButton);
+      }
+    });
+
+    actions.insertBefore(followButton, likeButton);
+  }
 }
+
 
 
       try {
