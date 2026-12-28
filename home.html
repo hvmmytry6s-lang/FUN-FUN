@@ -4229,6 +4229,98 @@ if (currentUser && currentUser.uid !== data.uid) {
     }
   });
 })();
+  
+const newChatSearchInput = document.getElementById("newChatSearch");
+const newChatUserResults = document.getElementById("newChatUserResults");
+
+if (newChatSearchInput && newChatUserResults) {
+
+  newChatSearchInput.addEventListener("input", async function () {
+
+    const searchText = this.value.trim().toLowerCase();
+
+    newChatUserResults.innerHTML = "";
+
+    if (!searchText) return;
+
+    newChatUserResults.innerHTML =
+      '<p style="color:#2196F3;text-align:center;">Searching...</p>';
+
+    try {
+      const usersSnapshot = await getDocs(collection(db, "users"));
+
+      newChatUserResults.innerHTML = "";
+
+      let foundUsers = 0;
+
+      usersSnapshot.forEach((userDoc) => {
+
+        const userData = userDoc.data();
+        const userId = userDoc.id;
+        const displayName = userData.displayName || "FUN FUN User";
+
+        if (
+          userId !== user.uid &&
+          displayName.toLowerCase().includes(searchText)
+        ) {
+
+          foundUsers++;
+
+          const row = document.createElement("div");
+
+          row.style.display = "flex";
+          row.style.alignItems = "center";
+          row.style.padding = "12px";
+          row.style.marginBottom = "8px";
+          row.style.background = "#EAF6FF";
+          row.style.borderRadius = "12px";
+          row.style.cursor = "pointer";
+
+          const avatar = document.createElement("img");
+
+          avatar.src =
+            userData.photoURL ||
+            userData.profilePhotoURL ||
+            userData.photoUrl ||
+            userData.avatarUrl ||
+            "https://via.placeholder.com/50";
+
+          avatar.style.width = "45px";
+          avatar.style.height = "45px";
+          avatar.style.borderRadius = "50%";
+          avatar.style.objectFit = "cover";
+          avatar.style.marginRight = "12px";
+
+          const name = document.createElement("span");
+
+          name.textContent = displayName;
+          name.style.color = "#2196F3";
+          name.style.fontWeight = "bold";
+          name.style.fontSize = "15px";
+
+          row.appendChild(avatar);
+          row.appendChild(name);
+
+          newChatUserResults.appendChild(row);
+        }
+      });
+
+      if (foundUsers === 0) {
+        newChatUserResults.innerHTML =
+          '<p style="color:#888;text-align:center;">No users found.</p>';
+      }
+
+    } catch (error) {
+
+      console.error("User search failed:", error);
+
+      newChatUserResults.innerHTML =
+        '<p style="color:red;text-align:center;">Search failed. Please try again.</p>';
+    }
+
+  });
+}
+
 </script>
 </body>
 </html>
