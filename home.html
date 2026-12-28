@@ -4259,10 +4259,12 @@ if (newChatSearchInput && newChatUserResults) {
         const userId = userDoc.id;
         const displayName = userData.displayName || "FUN FUN User";
 
-        if (
-          userId !== user.uid &&
-          displayName.toLowerCase().includes(searchText)
-        ) {
+        const currentUser = auth.currentUser;
+
+if (
+  userId !== currentUser?.uid &&
+  displayName.toLowerCase().includes(searchText)
+) {
 
           foundUsers++;
 
