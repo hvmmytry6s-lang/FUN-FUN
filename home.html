@@ -987,6 +987,48 @@ nav a svg{
   <div id="reelsFeed"></div>
 </section>
   
+  
+<div id="inboxScreen" style="display:none;position:fixed;top:0;left:0;right:0;bottom:70px;background:#ffffff;z-index:1500;overflow-y:auto;padding:18px;box-sizing:border-box;">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+    <h2 style="margin:0;color:#2196F3;font-size:27px;font-weight:bold;">Inbox</h2>
+    <button type="button" onclick="document.getElementById('inboxScreen').style.display='none'" style="border:0;background:#EAF6FF;color:#2196F3;border-radius:50%;width:40px;height:40px;font-size:23px;">×</button>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:22px;">
+
+    <button type="button" onclick="document.getElementById('inboxMessages').style.display='block';document.getElementById('inboxActivity').style.display='none';document.getElementById('inboxNotifications').style.display='none';" style="flex:1;padding:12px 5px;background:#2196F3;color:white;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
+      Messages
+    </button>
+
+    <button type="button" onclick="document.getElementById('inboxMessages').style.display='none';document.getElementById('inboxActivity').style.display='block';document.getElementById('inboxNotifications').style.display='none';" style="flex:1;padding:12px 5px;background:#EAF6FF;color:#2196F3;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
+      Activity
+    </button>
+
+    <button type="button" onclick="document.getElementById('inboxMessages').style.display='none';document.getElementById('inboxActivity').style.display='none';document.getElementById('inboxNotifications').style.display='block';" style="flex:1;padding:12px 5px;background:#EAF6FF;color:#2196F3;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
+      Notifications
+    </button>
+
+  </div>
+
+  <div id="inboxMessages">
+    <h3 style="color:#2196F3;">Messages</h3>
+    <p style="color:#777;text-align:center;margin-top:50px;">Your messages will appear here.</p>
+  </div>
+
+  <div id="inboxActivity" style="display:none;">
+    <h3 style="color:#2196F3;">Activity</h3>
+    <p style="color:#777;">Follow Activity</p>
+    <p style="color:#777;">Join Activity</p>
+  </div>
+
+  <div id="inboxNotifications" style="display:none;">
+    <h3 style="color:#2196F3;">Notifications</h3>
+    <p style="color:#777;text-align:center;margin-top:50px;">Your notifications will appear here.</p>
+  </div>
+
+</div>
+
 <input
   type="file"
   id="mainMediaInput"
@@ -1058,7 +1100,7 @@ nav a svg{
     +
   </button>
 
-  <a href="#inbox">
+ <a href="#inbox" onclick="document.getElementById('inboxScreen').style.display='block'; return false;">
     <span class="nav-icon">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2196F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 5h16v14H4z"/>
