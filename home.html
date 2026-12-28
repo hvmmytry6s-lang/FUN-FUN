@@ -4356,7 +4356,127 @@ row.addEventListener("click", function () {
 
   });
 }
+let privateChatUnsubscribe = null;
 
+window.openPrivateChat = function (userId, displayName, photoURL) {
+
+  const currentUser = auth.currentUser;
+
+  if (!currentUser) return;
+
+  const chatScreen = document.getElementById("privateChatScreen");
+
+  document.getElementById("inboxScreen").style.display = "none";
+
+  chatScreen.style.display = "flex";
+
+  document.getElementById("privateChatName").textContent = displayName;
+  document.getElementById("privateChatUserId").textContent = userId;
+  document.getElementById("privateChatPhoto").src = photoURL;
+
+  document.getElementById("privateChatMessages").innerHTML = "";
+
+  document.querySelector("nav").style.display = "none";
+
+  const chatUsers = [currentUser.uid, userId].sort();
+
+  const chatId = chatUsers.join("_");
+
+  window.currentChatId = chatId;
+  window.currentChatUserId = userId;
+
+  if (privateChatUnsubscribe) {
+    privateChatUnsubscribe();
+  }
+
+  const messagesQuery = query(
+    collection(db, "chats", chatId, "messages"),
+    orderBy("createdAt", "asc")
+  );
+
+  privateChatUnsubscribe = onSnapshot(messagesQuery, (snapshot) => {
+
+    const messagesBox = document.getElementById("privateChatMessages");
+
+    messagesBox.innerHTML = "";
+
+    snapshot.forEach((messageDoc) => {
+
+      const message = messageDoc.data();
+
+      const bubble = document.createElement("div");
+
+      bubble.textContent = message.text;
+
+      bubble.style.maxWidth = "75%";
+      bubble.style.padding = "11px 15px";
+      bubble.style.marginBottom = "10px";
+      bubble.style.borderRadius = "16px";
+      bubble.style.background =
+        message.senderId === currentUser.uid ? "#DDF1FF" : "#F1F1F1";
+      bubble.style.color = "#222";
+      bubble.style.marginLeft =
+        message.senderId === currentUser.uid ? "auto" : "0";
+      bubble.style.marginRight =
+        message.senderId === currentUser.uid ? "0" : "auto";
+      bubble.style.wordBreak = "break-word";
+
+      messagesBox.appendChild(bubble);
+
+    });
+
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+
+  });
+
+};
+
+
+window.sendPrivateMessage = async function () {
+
+  const currentUser = auth.currentUser;
+  const messageInput = document.getElementById("privateChatInput");
+  const messageText = messageInput.value.trim();
+
+  if (!currentUser || !window.currentChatId || !messageText) return;
+
+  try {
+
+    await addDoc(
+      collection(db, "chats", window.currentChatId, "messages"),
+      {
+        senderId: currentUser.uid,
+        text: messageText,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    messageInput.value = "";
+
+  } catch (error) {
+
+    console.error("Message sending failed:", error);
+    alert("Message failed: " + error.message);
+
+  }
+
+};
+
+
+window.closePrivateChat = function () {
+
+  document.getElementById("privateChatScreen").style.display = "none";
+
+  document.getElementById("inboxScreen").style.display = "block";
+
+  document.querySelector("nav").style.display = "flex";
+
+  if (privateChatUnsubscribe) {
+    privateChatUnsubscribe();
+    privateChatUnsubscribe = null;
+  }
+
+};
 </script>
 </body>
 </html>
