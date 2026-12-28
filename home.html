@@ -1565,6 +1565,101 @@ onAuthStateChanged(auth, async (user) => {
 
   });
   
+  
+  if (window.inboxNotificationsUnsubscribe) {
+    window.inboxNotificationsUnsubscribe();
+  }
+
+  window.inboxNotificationsUnsubscribe = onSnapshot(
+    chatsQuery,
+    async (snapshot) => {
+
+      const notificationBox =
+        document.getElementById("messageNotifications");
+
+      if (!notificationBox) return;
+
+      notificationBox.innerHTML = "";
+
+      const incomingChats = snapshot.docs
+        .filter(chatDoc => {
+          const chat = chatDoc.data();
+          return chat.lastSenderId !== user.uid && chat.lastMessage;
+        })
+        .sort((a, b) => {
+          const timeA = a.data().updatedAt?.toMillis?.() || 0;
+          const timeB = b.data().updatedAt?.toMillis?.() || 0;
+          return timeB - timeA;
+        });
+
+      for (const chatDoc of incomingChats) {
+
+        const chat = chatDoc.data();
+        const otherUserId =
+          chat.participants.find(id => id !== user.uid);
+
+        if (!otherUserId) continue;
+
+        const profileSnap = await getDoc(
+          doc(db, "users", otherUserId)
+        );
+
+        const profile = profileSnap.exists()
+          ? profileSnap.data()
+          : {};
+
+        const row = document.createElement("div");
+
+        row.style.cssText =
+          "display:flex;align-items:center;gap:12px;padding:13px;border-bottom:1px solid #D6ECFA;cursor:pointer;";
+
+        const photo = document.createElement("img");
+
+        photo.src = profile.photoURL ||
+          profile.photoUrl ||
+          profile.profilePhoto ||
+          "https://via.placeholder.com/50";
+
+        photo.style.cssText =
+          "width:48px;height:48px;border-radius:50%;object-fit:cover;";
+
+        const details = document.createElement("div");
+        details.style.flex = "1";
+
+        const name = document.createElement("div");
+        name.textContent = profile.displayName || "FUN FUN User";
+        name.style.cssText =
+          "font-weight:bold;color:#2196F3;";
+
+        const message = document.createElement("div");
+        message.textContent = chat.lastMessage;
+        message.style.cssText =
+          "font-size:13px;color:#555;margin-top:5px;";
+
+        details.appendChild(name);
+        details.appendChild(message);
+
+        row.appendChild(photo);
+        row.appendChild(details);
+
+        row.addEventListener("click", () => {
+          window.openPrivateChat(
+            otherUserId,
+            profile.displayName || "FUN FUN User",
+            photo.src
+          );
+        });
+
+        notificationBox.appendChild(row);
+      }
+
+      if (incomingChats.length === 0) {
+        notificationBox.textContent = "No notifications yet.";
+      }
+
+    }
+  );
+
  window.openSettings = function () {
   document.getElementById("home").style.display = "none";
   document.querySelector(".create").style.display = "none";
