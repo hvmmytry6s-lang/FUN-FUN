@@ -1008,9 +1008,14 @@ nav a svg{
     Activity
   </button>
 
-  <button type="button" class="inbox-tab" onclick="document.getElementById('inboxMessages').style.display='none';document.getElementById('inboxActivity').style.display='none';document.getElementById('inboxNotifications').style.display='block';document.querySelectorAll('#inboxScreen .inbox-tab').forEach(b=>{b.style.background='#EAF6FF';b.style.color='#2196F3';});this.style.background='#2196F3';this.style.color='white';" style="flex:1;padding:12px 5px;background:#EAF6FF;color:#2196F3;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
-    Notifications
-  </button>
+  
+<button type="button" class="inbox-tab" onclick="document.getElementById('inboxMessages').style.display='none';document.getElementById('inboxActivity').style.display='none';document.getElementById('inboxNotifications').style.display='block';document.querySelectorAll('#inboxScreen .inbox-tab').forEach(b=>{b.style.background='#EAF6FF';b.style.color='#2196F3';});this.style.background='#2196F3';this.style.color='white';" style="flex:1;padding:12px 5px;background:#EAF6FF;color:#2196F3;border:0;border-radius:10px;font-size:14px;font-weight:bold;position:relative;">
+  Notifications
+  <span id="notificationsUnreadBadge" style="display:none;margin-left:5px;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:#E53935;color:white;font-size:11px;align-items:center;justify-content:center;vertical-align:middle;">
+    0
+  </span>
+</button>
+
 
 </div>
 
@@ -1181,16 +1186,23 @@ nav a svg{
     +
   </button>
 
- <a href="#inbox" onclick="event.stopPropagation();document.getElementById('inboxScreen').style.display='block'; return false;">
-    <span class="nav-icon">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2196F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 5h16v14H4z"/>
-        <path d="m4 7 8 6 8-6"/>
-        <path d="M8 16h8"/>
-      </svg>
+ 
+<a href="#inbox" onclick="event.stopPropagation();document.getElementById('inboxScreen').style.display='block'; return false;">
+  <span class="nav-icon" style="position:relative;">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2196F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5h16v14H4z"/>
+      <path d="m4 7 8 6 8-6"/>
+      <path d="M8 16h8"/>
+    </svg>
+
+    <span id="inboxUnreadBadge" style="display:none;position:absolute;top:-7px;right:-9px;min-width:19px;height:19px;padding:0 4px;border-radius:20px;background:#E53935;color:white;font-size:11px;font-weight:bold;align-items:center;justify-content:center;box-sizing:border-box;">
+      0
     </span>
-    <span data-i18n="inbox" style="color:#2196F3;">Inbox</span>
-  </a>
+  </span>
+
+  <span data-i18n="inbox" style="color:#2196F3;">Inbox</span>
+</a>
+
 
   <a href="#profile" onclick="window.openMyProfile(); return false;">
     <span class="nav-icon">
@@ -4694,6 +4706,21 @@ window.closePrivateChat = function () {
   }
 
 };
+  
+window.updateInboxUnreadBadge = function (count) {
+  const badge = document.getElementById("inboxUnreadBadge");
+
+  if (!badge) return;
+
+  if (count > 0) {
+    badge.textContent = count > 99 ? "99+" : count;
+    badge.style.display = "flex";
+  } else {
+    badge.textContent = "";
+    badge.style.display = "none";
+  }
+};
+
 </script>
 </body>
 </html>
