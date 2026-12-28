@@ -1213,6 +1213,7 @@ import {
   addDoc,
   serverTimestamp,
   query,
+  where,
   orderBy,
   onSnapshot,
     doc,
@@ -1467,7 +1468,94 @@ onAuthStateChanged(auth, async (user) => {
     console.error("Language loading failed:", error);
     applyLanguage(localStorage.getItem("funfunLanguage") || "en");
   }
+  const chatsQuery = query(
+    collection(db, "chats"),
+    where("participants", "array-contains", user.uid)
+  );
 
+  if (window.inboxChatsUnsubscribe) {
+    window.inboxChatsUnsubscribe();
+  }
+
+  window.inboxChatsUnsubscribe = onSnapshot(chatsQuery, async (snapshot) => {
+
+    const list = document.getElementById("inboxMessageList");
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    const chats = snapshot.docs.sort((a, b) => {
+      const timeA = a.data().updatedAt?.toMillis?.() || 0;
+      const timeB = b.data().updatedAt?.toMillis?.() || 0;
+      return timeB - timeA;
+    });
+
+    for (const chatDoc of chats) {
+
+      const chat = chatDoc.data();
+      const otherUserId = chat.participants.find(
+        id => id !== user.uid
+      );
+
+      if (!otherUserId) continue;
+
+      const profileSnap = await getDoc(
+        doc(db, "users", otherUserId)
+      );
+
+      const profile = profileSnap.exists()
+        ? profileSnap.data()
+        : {};
+
+      const row = document.createElement("div");
+      row.style.cssText =
+        "display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #D6ECFA;cursor:pointer;";
+
+      const photo = document.createElement("img");
+      photo.src = profile.photoURL ||
+        profile.photoUrl ||
+        profile.profilePhoto ||
+        "https://via.placeholder.com/50";
+      photo.style.cssText =
+        "width:50px;height:50px;border-radius:50%;object-fit:cover;";
+
+      const details = document.createElement("div");
+      details.style.cssText = "flex:1;min-width:0;";
+
+      const name = document.createElement("div");
+      name.textContent = profile.displayName || "FUN FUN User";
+      name.style.cssText =
+        "font-weight:bold;color:#2196F3;";
+
+      const message = document.createElement("div");
+      message.textContent = chat.lastMessage || "Start a conversation";
+      message.style.cssText =
+        "font-size:13px;color:#777;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+      details.appendChild(name);
+      details.appendChild(message);
+
+      row.appendChild(photo);
+      row.appendChild(details);
+
+      row.addEventListener("click", function () {
+        document.getElementById("newChatPanel").style.display = "none";
+        window.openPrivateChat(
+          otherUserId,
+          profile.displayName || "FUN FUN User",
+          photo.src
+        );
+      });
+
+      list.appendChild(row);
+    }
+
+    if (chats.length === 0) {
+      list.textContent = "No messages yet";
+    }
+
+  });
+  
  window.openSettings = function () {
   document.getElementById("home").style.display = "none";
   document.querySelector(".create").style.display = "none";
