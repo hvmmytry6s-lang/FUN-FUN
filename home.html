@@ -1362,9 +1362,9 @@ document.querySelectorAll("nav a").forEach(link => {
     this.classList.add("active");
 
     if (page === "inbox") {
-      alert("Inbox page will be added next.");
-      return;
-    }
+  document.getElementById("inboxScreen").style.display = "block";
+  return;
+}
 
     showMainPage(page);
 
