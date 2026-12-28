@@ -4314,8 +4314,8 @@ if (newChatSearchInput && newChatUserResults) {
 
       console.error("User search failed:", error);
 
-      newChatUserResults.innerHTML =
-        '<p style="color:red;text-align:center;">Search failed. Please try again.</p>';
+      newChatUserResults.textContent =
+  "Search failed: " + error.message;
     }
 
   });
