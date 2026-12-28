@@ -4442,6 +4442,11 @@ window.sendPrivateMessage = async function () {
 
   try {
 
+    const chatUsers = [
+      currentUser.uid,
+      window.currentChatUserId
+    ].sort();
+
     await addDoc(
       collection(db, "chats", window.currentChatId, "messages"),
       {
@@ -4449,6 +4454,17 @@ window.sendPrivateMessage = async function () {
         text: messageText,
         createdAt: serverTimestamp()
       }
+    );
+
+    await setDoc(
+      doc(db, "chats", window.currentChatId),
+      {
+        participants: chatUsers,
+        lastMessage: messageText,
+        lastSenderId: currentUser.uid,
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
     );
 
     messageInput.value = "";
