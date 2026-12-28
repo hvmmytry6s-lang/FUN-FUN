@@ -1104,7 +1104,7 @@ nav a svg{
     +
   </button>
 
- <a href="#inbox" onclick="document.getElementById('inboxScreen').style.display='block'; return false;">
+ <a href="#inbox" onclick="event.stopPropagation();document.getElementById('inboxScreen').style.display='block'; return false;">
     <span class="nav-icon">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2196F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 5h16v14H4z"/>
