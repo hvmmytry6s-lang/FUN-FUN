@@ -995,21 +995,23 @@ nav a svg{
     <button type="button" onclick="document.getElementById('inboxScreen').style.display='none'" style="border:0;background:#EAF6FF;color:#2196F3;border-radius:50%;width:40px;height:40px;font-size:23px;">×</button>
   </div>
 
-  <div style="display:flex;gap:8px;margin-bottom:22px;">
+  
+<div style="display:flex;gap:8px;margin-bottom:22px;">
 
-    <button type="button" onclick="document.getElementById('inboxMessages').style.display='block';document.getElementById('inboxActivity').style.display='none';document.getElementById('inboxNotifications').style.display='none';" style="flex:1;padding:12px 5px;background:#2196F3;color:white;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
-      Messages
-    </button>
+  <button type="button" class="inbox-tab" onclick="document.getElementById('inboxMessages').style.display='block';document.getElementById('inboxActivity').style.display='none';document.getElementById('inboxNotifications').style.display='none';document.querySelectorAll('#inboxScreen .inbox-tab').forEach(b=>{b.style.background='#EAF6FF';b.style.color='#2196F3';});this.style.background='#2196F3';this.style.color='white';" style="flex:1;padding:12px 5px;background:#2196F3;color:white;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
+    Messages
+  </button>
 
-    <button type="button" onclick="document.getElementById('inboxMessages').style.display='none';document.getElementById('inboxActivity').style.display='block';document.getElementById('inboxNotifications').style.display='none';" style="flex:1;padding:12px 5px;background:#EAF6FF;color:#2196F3;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
-      Activity
-    </button>
+  <button type="button" class="inbox-tab" onclick="document.getElementById('inboxMessages').style.display='none';document.getElementById('inboxActivity').style.display='block';document.getElementById('inboxNotifications').style.display='none';document.querySelectorAll('#inboxScreen .inbox-tab').forEach(b=>{b.style.background='#EAF6FF';b.style.color='#2196F3';});this.style.background='#2196F3';this.style.color='white';" style="flex:1;padding:12px 5px;background:#EAF6FF;color:#2196F3;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
+    Activity
+  </button>
 
-    <button type="button" onclick="document.getElementById('inboxMessages').style.display='none';document.getElementById('inboxActivity').style.display='none';document.getElementById('inboxNotifications').style.display='block';" style="flex:1;padding:12px 5px;background:#EAF6FF;color:#2196F3;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
-      Notifications
-    </button>
+  <button type="button" class="inbox-tab" onclick="document.getElementById('inboxMessages').style.display='none';document.getElementById('inboxActivity').style.display='none';document.getElementById('inboxNotifications').style.display='block';document.querySelectorAll('#inboxScreen .inbox-tab').forEach(b=>{b.style.background='#EAF6FF';b.style.color='#2196F3';});this.style.background='#2196F3';this.style.color='white';" style="flex:1;padding:12px 5px;background:#EAF6FF;color:#2196F3;border:0;border-radius:10px;font-size:14px;font-weight:bold;">
+    Notifications
+  </button>
 
-  </div>
+</div>
+
 
   <div id="inboxMessages">
     <h3 style="color:#2196F3;">Messages</h3>
