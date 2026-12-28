@@ -1653,10 +1653,19 @@ onAuthStateChanged(auth, async (user) => {
         notificationBox.appendChild(row);
       }
 
-      if (incomingChats.length === 0) {
+            if (incomingChats.length === 0) {
         notificationBox.textContent = "No notifications yet.";
       }
 
+    },
+    (error) => {
+      console.error("Notification loading failed:", error);
+
+      const box = document.getElementById("messageNotifications");
+
+      if (box) {
+        box.textContent = "Notification Error: " + error.message;
+      }
     }
   );
 
