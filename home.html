@@ -4646,7 +4646,6 @@ window.openPrivateChat = function (userId, displayName, photoURL) {
 
 
 window.sendPrivateMessage = async function () {
-
   const currentUser = auth.currentUser;
   const messageInput = document.getElementById("privateChatInput");
   const messageText = messageInput.value.trim();
@@ -4654,41 +4653,28 @@ window.sendPrivateMessage = async function () {
   if (!currentUser || !window.currentChatId || !messageText) return;
 
   try {
+    const chatUsers = [currentUser.uid, window.currentChatUserId].sort();
 
-    const chatUsers = [
-      currentUser.uid,
-      window.currentChatUserId
-    ].sort();
+    await addDoc(collection(db, "chats", window.currentChatId, "messages"), {
+      senderId: currentUser.uid,
+      text: messageText,
+      createdAt: serverTimestamp()
+    });
 
-    await addDoc(
-      collection(db, "chats", window.currentChatId, "messages"),
-      {
-        senderId: currentUser.uid,
-        text: messageText,
-        createdAt: serverTimestamp()
-      }
-    );
-
-    await setDoc(
-      doc(db, "chats", window.currentChatId),
-      {
-        participants: chatUsers,
-        lastMessage: messageText,
-        lastSenderId: currentUser.uid,
-        updatedAt: serverTimestamp()
-      },
-      { merge: true }
-    );
+    await setDoc(doc(db, "chats", window.currentChatId), {
+      participants: chatUsers,
+      lastMessage: messageText,
+      lastSenderId: currentUser.uid,
+      updatedAt: serverTimestamp(),
+      unreadFor: [window.currentChatUserId]
+    }, { merge: true });
 
     messageInput.value = "";
 
   } catch (error) {
-
     console.error("Message sending failed:", error);
     alert("Message failed: " + error.message);
-
   }
-
 };
 
 
